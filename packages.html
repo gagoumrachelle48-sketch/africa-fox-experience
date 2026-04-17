@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Packages Sponsoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- HEADER -->
+<div class="page-hdr">
+  <div class="s-label">Sponsoring</div>
+  <h1>PACKAGES SPONSORING</h1>
+  <p>Trois niveaux de partenariat pour associer votre marque à une aventure africaine unique et impactante.</p>
+</div>
+
+<!-- PACKAGES -->
+<section class="sec">
+  <div class="pkg-grid" id="pkg-full"></div>
+
+  <!-- NOTE PAIEMENT -->
+  <div id="note-paiement" style="margin-top:1.5rem;background:rgba(244,123,32,.06);border:1px solid rgba(244,123,32,.18);border-radius:var(--r2);padding:1.5rem;text-align:center;">
+    <p style="font-size:.85rem;color:rgba(255,255,255,.6);">
+      💡 <strong style="color:var(--or)">Modalités de paiement :</strong>
+      50% à la signature du contrat + 50% à J-7 avant le début de l'émission.
+      Des arrangements spécifiques peuvent être discutés pour les grands comptes.
+    </p>
+  </div>
+</section>
+
+<!-- TABLEAU COMPARATIF -->
+<section class="sec sec-dark">
+  <div class="s-label">Comparaison</div>
+  <h2 class="s-title">TABLEAU COMPARATIF COMPLET</h2>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table id="compare-table">
+        <thead>
+          <tr id="compare-head"></tr>
+        </thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI SPONSORISER -->
+<section class="sec">
+  <div class="s-label">Avantages</div>
+  <h2 class="s-title">POURQUOI NOUS CHOISIR</h2>
+  <div class="grid-2" id="why-grid"></div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>CHOISISSEZ VOTRE PACKAGE</h2>
+  <p>Notre équipe vous contacte sous 24h pour finaliser votre partenariat.</p>
+  <div class="cta-btns">
+    <a href="contact.html?package=Gold" class="btn btn-white">📩 Devenir Sponsor Gold</a>
+    <a href="contact.html" class="btn btn-white-o">Autre demande</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<script>
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildPackages(cfg);
+    buildCompare(cfg);
+    buildWhy(cfg);
+    buildFooter(cfg);
+    initScrolls();
+  });
+
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Packages Sponsoring';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const active = l.url === 'packages.html';
+    ul.innerHTML += `<li><a href="${l.url}" class="${active?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${active?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+function buildPackages(cfg) {
+  const grid = document.getElementById('pkg-full');
+  cfg.packages.forEach(p => {
+    const avantages = p.avantages.map(a => `
+      <li class="${a.inclus ? '' : 'dim'}">
+        <span class="chk ${a.inclus ? 'yes' : 'no'}">${a.inclus ? '✓' : '–'}</span>
+        ${a.texte}
+      </li>`).join('');
+
+    grid.innerHTML += `
+      <div class="pkg-card ${p.id}" style="position:relative;">
+        ${p.recommande ? '<div class="pkg-badge">⭐ RECOMMANDÉ</div>' : ''}
+        <div class="pkg-head">
+          <div class="pkg-tier">${p.emoji} ${p.nom}</div>
+          <div class="pkg-price"><sup>FCFA </sup>${p.prix_affiche}</div>
+          ${p.exclusif
+            ? '<div class="pkg-excl">🔒 Exclusivité — 1 seul sponsor</div>'
+            : `<div style="font-size:.75rem;color:var(--gris);margin-top:4px;">${p.sous_titre}</div>`
+          }
+        </div>
+        <div class="pkg-body">
+          <ul class="pkg-features">${avantages}</ul>
+        </div>
+        <div class="pkg-foot">
+          <button class="pkg-btn" onclick="goContact('${p.nom}')">
+            Choisir ${p.nom} →
+          </button>
+        </div>
+      </div>`;
+  });
+}
+
+function buildCompare(cfg) {
+  // En-tête
+  const head = document.getElementById('compare-head');
+  const colors = { bronze: 'var(--bronze)', silver: 'var(--silver)', gold: 'var(--or)' };
+  head.innerHTML = `<th style="text-align:left;padding:13px 16px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);">Avantage</th>`;
+  cfg.packages.forEach(p => {
+    head.innerHTML += `<th style="padding:13px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:${colors[p.id]||'var(--or)'};">${p.emoji} ${p.nom}</th>`;
+  });
+
+  // Lignes — on prend les avantages du package Gold comme référence
+  const gold = cfg.packages.find(p => p.id === 'gold') || cfg.packages[0];
+  const tbody = document.getElementById('compare-body');
+
+  gold.avantages.forEach((avGold, idx) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td style="padding:11px 16px;font-size:.82rem;color:rgba(255,255,255,.8);">${avGold.texte}</td>`;
+    cfg.packages.forEach(p => {
+      const av = p.avantages[idx];
+      const inclus = av ? av.inclus : false;
+      row.innerHTML += `<td style="padding:11px 16px;text-align:center;font-size:.88rem;color:${inclus?'var(--or)':'rgba(255,255,255,.2)'};">${inclus ? '✓' : '–'}</td>`;
+    });
+    tbody.appendChild(row);
+  });
+
+  // Ligne prix
+  const prixRow = document.createElement('tr');
+  prixRow.style.cssText = 'background:rgba(244,123,32,.08);border-top:2px solid rgba(244,123,32,.28);';
+  prixRow.innerHTML = `<td class="tf-label" style="padding:14px 16px;">Prix total</td>`;
+  cfg.packages.forEach(p => {
+    prixRow.innerHTML += `<td class="tf-amount" style="padding:14px 16px;text-align:center;">${p.prix_affiche} FCFA</td>`;
+  });
+  tbody.appendChild(prixRow);
+}
+
+function buildWhy(cfg) {
+  const grid = document.getElementById('why-grid');
+  cfg.pourquoi_sponsoriser.forEach(w => {
+    grid.innerHTML += `
+      <div class="card" style="display:flex;gap:1.2rem;">
+        <div class="card-icon">${w.icone}</div>
+        <div>
+          <h3 style="font-size:.93rem;font-weight:700;margin-bottom:5px;">${w.titre}</h3>
+          <p style="font-size:.82rem;color:var(--gris);line-height:1.6;">${w.description}</p>
+        </div>
+      </div>`;
+  });
+}
+
+function goContact(pkg) {
+  location.href = `contact.html?package=${encodeURIComponent(pkg)}`;
+}
+
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid = Math.ceil(links.length / 2);
+  const socials = Object.entries(cfg.site.reseaux).map(([k,v]) => {
+    const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+    return `<a href="${v}" target="_blank" class="footer-soc">${icons[k]||'🔗'}</a>`;
+  }).join('');
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>${links.slice(0,mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Pages</h4><ul>${links.slice(mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+      <li><a href="contact.html">Devenir Sponsor</a></li>
+    </ul></div>`;
+}
+
+function toggleMob() { document.getElementById('mob-menu').classList.toggle('open'); }
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

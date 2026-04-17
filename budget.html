@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Budget</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- HEADER -->
+<div class="page-hdr">
+  <div class="s-label">Transparence financière</div>
+  <h1>BUDGET PRÉVISIONNEL</h1>
+  <p id="hdr-desc">Ventilation détaillée et transparente de toutes les dépenses de production.</p>
+</div>
+
+<!-- TABLEAU BUDGET -->
+<section class="sec">
+  <div class="table-wrap">
+    <div class="table-header">
+      <div>
+        <h3 id="budget-titre">Édition Cameroun</h3>
+        <p id="budget-info"></p>
+      </div>
+      <div class="table-total">
+        <div class="big" id="budget-total"></div>
+        <small>FCFA — Budget total prévisionnel</small>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Catégorie</th>
+            <th>Poste</th>
+            <th>Description</th>
+            <th style="text-align:right">Montant (FCFA)</th>
+          </tr>
+        </thead>
+        <tbody id="budget-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="tf-label">TOTAL GÉNÉRAL PRÉVISIONNEL</td>
+            <td class="tf-amount" id="budget-tf"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHIQUES / RÉPARTITION -->
+<section class="sec sec-dark">
+  <div class="s-label">Analyse</div>
+  <h2 class="s-title">RÉPARTITION DU BUDGET</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;" id="charts-grid"></div>
+</section>
+
+<!-- COUVERTURE PAR PACKAGE -->
+<section class="sec">
+  <div class="s-label">Sponsoring</div>
+  <h2 class="s-title">COUVERTURE PAR PACKAGE</h2>
+  <p class="s-desc">Chaque package sponsor contribue directement au financement de la production.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;" id="coverage-grid"></div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>INVESTISSEZ DANS L'IMPACT</h2>
+  <p>Chaque FCFA investi se transforme en visibilité, en image et en impact social réel.</p>
+  <div class="cta-btns">
+    <a href="packages.html" class="btn btn-white">Voir les packages →</a>
+    <a href="contact.html" class="btn btn-white-o">Nous contacter</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<script>
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildBudget(cfg);
+    buildCharts(cfg);
+    buildCoverage(cfg);
+    buildFooter(cfg);
+    initScrolls();
+  });
+
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Budget';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const active = l.url === 'budget.html';
+    ul.innerHTML += `<li><a href="${l.url}" class="${active?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${active?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+function buildBudget(cfg) {
+  const bud = cfg.budget;
+  const ed  = cfg.edition_actuelle;
+
+  document.getElementById('hdr-desc').textContent =
+    `Ventilation détaillée des dépenses de production — ${ed.nom}.`;
+  document.getElementById('budget-titre').textContent = ed.nom;
+  document.getElementById('budget-info').textContent =
+    `Période : ${bud.periode} · Ville : ${bud.ville}`;
+  document.getElementById('budget-total').textContent = fmt(bud.total_fcfa);
+  document.getElementById('budget-tf').textContent = fmt(bud.total_fcfa) + ' FCFA';
+
+  const catMap = {
+    'Logistique': 'cat-log',
+    'Transport':  'cat-tra',
+    'Nourriture': 'cat-nour',
+    'Production': 'cat-prod',
+    'Récompenses':'cat-rec',
+    'Déplacement':'cat-dep',
+    'Opérationnel':'cat-ope',
+  };
+
+  const tbody = document.getElementById('budget-body');
+  bud.postes.forEach(p => {
+    const cls = catMap[p.categorie] || 'cat-ope';
+    tbody.innerHTML += `
+      <tr>
+        <td class="td-cat"><span class="cat-badge ${cls}">${p.categorie}</span></td>
+        <td>${p.poste}</td>
+        <td style="font-size:.78rem;color:var(--gris);">${p.description}</td>
+        <td class="td-amount">${fmt(p.montant)} F</td>
+      </tr>`;
+  });
+}
+
+function buildCharts(cfg) {
+  const bud = cfg.budget;
+
+  // Calcul par catégorie
+  const cats = {};
+  bud.postes.forEach(p => {
+    cats[p.categorie] = (cats[p.categorie] || 0) + p.montant;
+  });
+  const sorted = Object.entries(cats).sort((a,b) => b[1]-a[1]);
+  const total  = bud.total_fcfa;
+
+  // Barres de répartition
+  let bars = '';
+  sorted.forEach(([cat, val]) => {
+    const pct = Math.round(val / total * 100);
+    bars += `
+      <div style="margin-bottom:.9rem;">
+        <div style="display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.55);margin-bottom:4px;">
+          <span>${cat}</span><span>${pct}%</span>
+        </div>
+        <div style="height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--or3),var(--or2));border-radius:3px;"></div>
+        </div>
+      </div>`;
+  });
+
+  // Informations clés
+  const infos = [
+    ['📅', 'Période de production', cfg.budget.periode],
+    ['📍', 'Lieu de tournage',      cfg.budget.ville],
+    ['💸', 'Modalités de paiement', '50% signature + 50% à J-7'],
+    ['📊', 'Rapport financier',     'Disponible sur demande (Gold)'],
+    ['💰', 'Budget total',          fmt(cfg.budget.total_fcfa) + ' FCFA'],
+    ['🎯', 'Durée de production',   cfg.edition_actuelle.duree_jours + ' jours'],
+  ];
+
+  document.getElementById('charts-grid').innerHTML = `
+    <div class="card">
+      <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--or);margin-bottom:1.1rem;">RÉPARTITION PAR CATÉGORIE</h4>
+      ${bars}
+    </div>
+
+    <div class="card">
+      <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--or);margin-bottom:1.2rem;">TOP 3 DES POSTES</h4>
+      ${sorted.slice(0,3).map(([cat,val],i) => `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:rgba(244,123,32,.3);width:32px;">${['1','2','3'][i]}</div>
+          <div>
+            <div style="font-size:.88rem;font-weight:600;">${cat}</div>
+            <div style="font-size:.78rem;color:var(--or);">${fmt(val)} FCFA — ${Math.round(val/total*100)}%</div>
+          </div>
+        </div>`).join('')}
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.07);">
+        <div style="font-size:.72rem;color:var(--gris);margin-bottom:.3rem;">Total prévisionnel</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--or);">${fmt(total)} FCFA</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--or);margin-bottom:1.2rem;">INFORMATIONS CLÉS</h4>
+      <div style="display:flex;flex-direction:column;gap:.8rem;">
+        ${infos.map(([ico,t,v])=>`
+          <div style="display:flex;gap:9px;align-items:flex-start;">
+            <span style="font-size:1rem;">${ico}</span>
+            <div>
+              <div style="font-size:.78rem;font-weight:600;">${t}</div>
+              <div style="font-size:.75rem;color:var(--gris);">${v}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function buildCoverage(cfg) {
+  const total = cfg.budget.total_fcfa;
+  const colors = { bronze:'var(--bronze)', silver:'var(--silver)', gold:'var(--or)' };
+  const borders = { bronze:'rgba(205,127,50,.3)', silver:'rgba(176,184,193,.3)', gold:'rgba(244,123,32,.3)' };
+  const bgs    = { bronze:'rgba(205,127,50,.1)',  silver:'rgba(176,184,193,.1)',  gold:'rgba(244,123,32,.1)' };
+
+  const grid = document.getElementById('coverage-grid');
+  cfg.packages.forEach(p => {
+    const pct = Math.round(p.prix_fcfa / total * 100);
+    const color  = colors[p.id]  || 'var(--or)';
+    const border = borders[p.id] || 'rgba(244,123,32,.3)';
+    const bg     = bgs[p.id]     || 'rgba(244,123,32,.1)';
+
+    grid.innerHTML += `
+      <div style="background:${bg};border:1px solid ${border};border-radius:var(--r3);padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:${color};margin-bottom:.5rem;">
+          ${p.emoji} ${p.nom.toUpperCase()}
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--blanc);line-height:1;margin-bottom:.3rem;">
+          ${p.prix_affiche}
+          <span style="font-size:1rem;color:var(--gris);font-family:'Outfit',sans-serif;">FCFA</span>
+        </div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:1.2rem;">
+          Couvre <strong style="color:${color};">${pct}%</strong> du budget total de production
+        </div>
+        <div style="height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden;margin-bottom:1.5rem;">
+          <div style="height:100%;width:${pct}%;background:${color};border-radius:4px;"></div>
+        </div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);">
+          ${p.exclusif ? '🔒 Exclusivité totale — 1 seul sponsor Gold' : p.sous_titre}
+        </div>
+        <a href="contact.html?package=${encodeURIComponent(p.nom)}"
+           style="display:block;text-align:center;margin-top:1.2rem;padding:10px;border-radius:var(--r);background:${color};color:#fff;font-weight:700;font-size:.83rem;opacity:.9;transition:opacity .2s;"
+           onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">
+          Choisir ${p.nom} →
+        </a>
+      </div>`;
+  });
+}
+
+function fmt(n) {
+  return n.toLocaleString('fr-FR');
+}
+
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid   = Math.ceil(links.length / 2);
+  const socials = Object.entries(cfg.site.reseaux).map(([k,v]) => {
+    const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+    return `<a href="${v}" target="_blank" class="footer-soc">${icons[k]||'🔗'}</a>`;
+  }).join('');
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>${links.slice(0,mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Pages</h4><ul>${links.slice(mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+      <li><a href="contact.html">Devenir Sponsor</a></li>
+    </ul></div>`;
+}
+
+function toggleMob() { document.getElementById('mob-menu').classList.toggle('open'); }
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

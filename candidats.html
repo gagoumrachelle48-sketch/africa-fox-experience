@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Candidats</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- HEADER -->
+<div class="page-hdr">
+  <div class="s-label">Les participants</div>
+  <h1>PROFIL DES CANDIDATS</h1>
+  <p>Des créateurs de contenu africains authentiques, engagés et porteurs de valeurs positives pour leurs communautés.</p>
+</div>
+
+<!-- GRILLE CANDIDATS -->
+<section class="sec">
+  <div class="cand-grid" id="cand-grid"></div>
+
+  <!-- CASTING EN COURS -->
+  <div id="casting-banner" style="margin-top:3rem;background:rgba(244,123,32,.06);border:1px solid rgba(244,123,32,.18);border-radius:var(--r3);padding:2rem;text-align:center;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.07em;color:var(--or);margin-bottom:.5rem;">
+      📢 CASTING EN COURS
+    </div>
+    <p style="font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:500px;margin:0 auto 1.3rem;">
+      Les profils complets seront révélés avant le début de l'émission. Suivez-nous sur les réseaux pour ne rien manquer !
+    </p>
+    <div id="social-chips" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"></div>
+  </div>
+</section>
+
+<!-- CRITÈRES DE SÉLECTION -->
+<section class="sec sec-dark">
+  <div class="s-label">Sélection</div>
+  <h2 class="s-title">CRITÈRES DE SÉLECTION</h2>
+  <p class="s-desc">Chaque candidat est sélectionné selon des critères stricts pour garantir un format de qualité et un impact réel.</p>
+  <div class="grid-3" id="criteres-grid"></div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>SOUTENEZ NOS RENARDS !</h2>
+  <p>Devenez sponsor et associez votre marque aux candidats Africa Fox Experience.</p>
+  <div class="cta-btns">
+    <a href="packages.html" class="btn btn-white">Devenir Sponsor →</a>
+    <a href="contact.html" class="btn btn-white-o">Nous contacter</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<script>
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildCandidats(cfg);
+    buildSocials(cfg);
+    buildCriteres(cfg);
+    buildFooter(cfg);
+    initScrolls();
+  });
+
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Candidats';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const active = l.url === 'candidats.html';
+    ul.innerHTML += `<li><a href="${l.url}" class="${active?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${active?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+function buildCandidats(cfg) {
+  const grid = document.getElementById('cand-grid');
+  cfg.candidats.forEach(c => {
+    const chips = c.reseaux.map(r =>
+      `<span class="cand-chip">${r}</span>`
+    ).join('');
+
+    const imgBloc = c.image
+      ? `<img src="${c.image}" alt="${c.nom}">`
+      : `<div class="cand-placeholder">${cfg.site.logo_emoji}</div>`;
+
+    grid.innerHTML += `
+      <div class="cand-card">
+        <div class="cand-img">${imgBloc}</div>
+        <div class="cand-body">
+          <div class="cand-num">CANDIDAT ${String(c.id).padStart(2,'0')}</div>
+          <h3>${c.nom}</h3>
+          <div class="cand-role">${c.role}</div>
+          <p>${c.description}</p>
+          <div class="cand-chips">${chips}</div>
+        </div>
+      </div>`;
+  });
+}
+
+function buildSocials(cfg) {
+  const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+  const labels = {tiktok:'TikTok',youtube:'YouTube',facebook:'Facebook',instagram:'Instagram'};
+  const chips = document.getElementById('social-chips');
+  Object.entries(cfg.site.reseaux).forEach(([k,v]) => {
+    chips.innerHTML += `
+      <a href="${v}" target="_blank"
+         style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);padding:7px 16px;border-radius:100px;font-size:.8rem;color:rgba(255,255,255,.7);transition:border-color .2s,color .2s;"
+         onmouseover="this.style.borderColor='var(--or)';this.style.color='var(--or)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.7)'">
+        ${icons[k]||'🔗'} ${labels[k]||k} @africafox
+      </a>`;
+  });
+}
+
+function buildCriteres(cfg) {
+  const criteres = [
+    { ico:'📱', titre:'Présence digitale',     desc:'Audience active sur au moins une plateforme. Taux d\'engagement élevé et contenu régulier.' },
+    { ico:'🌍', titre:'Diversité culturelle',  desc:'Représentation de différentes régions et ethnies africaines pour un format authentiquement panafricain.' },
+    { ico:'❤️', titre:'Engagement solidaire',  desc:'Capacité à mobiliser sa communauté autour de causes sociales et actions humanitaires concrètes.' },
+    { ico:'🎯', titre:'Authenticité',           desc:'Personnalité vraie, valeurs positives et contenu qui inspire. Pas de profils artificiels.' },
+    { ico:'💡', titre:'Créativité',             desc:'Talent créatif visible dans les contenus produits. Capacité à surprendre et fédérer.' },
+    { ico:'🤝', titre:'Esprit d\'équipe',       desc:'Aptitude à la cohabitation, au respect des différences et à la collaboration positive.' },
+  ];
+
+  const grid = document.getElementById('criteres-grid');
+  criteres.forEach(c => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="card-icon">${c.ico}</div>
+        <h3 style="font-size:.93rem;font-weight:700;margin-bottom:.5rem;">${c.titre}</h3>
+        <p style="font-size:.8rem;color:var(--gris);line-height:1.6;">${c.desc}</p>
+      </div>`;
+  });
+}
+
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid   = Math.ceil(links.length / 2);
+  const socials = Object.entries(cfg.site.reseaux).map(([k,v]) => {
+    const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+    return `<a href="${v}" target="_blank" class="footer-soc">${icons[k]||'🔗'}</a>`;
+  }).join('');
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>${links.slice(0,mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Pages</h4><ul>${links.slice(mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+      <li><a href="contact.html">Devenir Sponsor</a></li>
+    </ul></div>`;
+}
+
+function toggleMob() { document.getElementById('mob-menu').classList.toggle('open'); }
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

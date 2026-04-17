@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Le Concept</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- PAGE HEADER -->
+<div class="page-hdr">
+  <div class="s-label">Le concept</div>
+  <h1 id="hdr-titre">AFRICA FOX EXPERIENCE</h1>
+  <p id="hdr-desc">La web-téléréalité panafricaine qui transforme l'influence digitale en impact social concret.</p>
+</div>
+
+<!-- PRÉSENTATION PRINCIPALE -->
+<section class="sec sec-dark">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" id="concept-main-grid">
+
+    <!-- Image -->
+    <div id="concept-img-bloc"></div>
+
+    <!-- Texte -->
+    <div>
+      <div class="s-label">Présentation</div>
+      <h2 class="s-title">DIVERTISSEMENT<br>& IMPACT SOCIAL</h2>
+      <p id="concept-desc" style="font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:1.5rem;"></p>
+      <div id="concept-info-list" style="display:flex;flex-direction:column;gap:.9rem;"></div>
+
+      <!-- KPIs -->
+      <div id="concept-kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉROULEMENT / TIMELINE -->
+<section class="sec" id="sec-timeline">
+  <div class="s-label">Déroulement</div>
+  <h2 class="s-title">COMMENT ÇA FONCTIONNE</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;">
+    <div class="timeline" id="timeline"></div>
+    <div id="fonctionnement" style="display:flex;flex-direction:column;gap:1.1rem;"></div>
+  </div>
+</section>
+
+<!-- OBJECTIFS -->
+<section class="sec sec-dark" id="sec-objectifs">
+  <div class="s-label">Objectifs stratégiques</div>
+  <h2 class="s-title">CE QUE NOUS DÉFENDONS</h2>
+  <div class="obj-grid" id="obj-grid"></div>
+</section>
+
+<!-- ÉDITIONS FUTURES -->
+<section class="sec" id="sec-editions">
+  <div class="s-label">Vision panafricaine</div>
+  <h2 class="s-title">LES PROCHAINES ÉDITIONS</h2>
+  <p class="s-desc">Africa Fox Experience est conçu pour s'étendre dans tous les pays africains. L'édition Cameroun n'est que le début.</p>
+  <div id="editions-grid" style="display:flex;gap:1rem;flex-wrap:wrap;"></div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>INTÉRESSÉ PAR LE CONCEPT ?</h2>
+  <p>Découvrez nos packages de sponsoring et rejoignez l'aventure.</p>
+  <div class="cta-btns">
+    <a href="packages.html" class="btn btn-white">Voir les packages →</a>
+    <a href="contact.html" class="btn btn-white-o">Nous contacter</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<style>
+@media(max-width:768px){
+  #concept-main-grid{grid-template-columns:1fr!important;gap:2rem!important;}
+  #sec-timeline .sec > div{grid-template-columns:1fr!important;}
+  #sec-timeline div[style*="grid-template-columns"]{grid-template-columns:1fr!important;}
+}
+</style>
+
+<script>
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildConcept(cfg);
+    buildTimeline(cfg);
+    buildObjectifs(cfg);
+    buildEditions(cfg);
+    buildFooter(cfg);
+    initScrolls();
+  });
+
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Le Concept';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const active = l.url === 'concept.html';
+    ul.innerHTML += `<li><a href="${l.url}" class="${active?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${active?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+function buildConcept(cfg) {
+  const ed = cfg.edition_actuelle;
+
+  document.getElementById('hdr-titre').textContent = cfg.site.nom.toUpperCase();
+  document.getElementById('hdr-desc').textContent = cfg.site.description;
+  document.getElementById('concept-desc').textContent = ed.description;
+
+  // Image bloc
+  const imgBloc = document.getElementById('concept-img-bloc');
+  if (ed.image_concept) {
+    imgBloc.innerHTML = `
+      <div style="border-radius:var(--r3);overflow:hidden;position:relative;">
+        <img src="${ed.image_concept}" alt="${cfg.site.nom}"
+          style="width:100%;height:420px;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(244,123,32,.2),transparent);"></div>
+        <div style="position:absolute;bottom:1.2rem;left:1.2rem;background:rgba(8,8,8,.88);backdrop-filter:blur(8px);border:1px solid rgba(244,123,32,.3);border-radius:var(--r2);padding:.9rem 1.3rem;">
+          <strong style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--or);display:block;">${ed.duree_jours} JOURS EN LIVE</strong>
+          <span style="font-size:.72rem;color:rgba(255,255,255,.55);">${ed.date_debut} – ${ed.date_fin} · ${ed.ville}</span>
+        </div>
+      </div>`;
+  } else {
+    imgBloc.innerHTML = `
+      <div style="border-radius:var(--r3);background:linear-gradient(135deg,rgba(244,123,32,.12),rgba(244,123,32,.04));border:1px solid rgba(244,123,32,.2);padding:3rem;text-align:center;">
+        <div style="font-size:4rem;margin-bottom:1rem;">${cfg.site.logo_emoji}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--or);letter-spacing:.08em;">${ed.duree_jours} JOURS EN LIVE</div>
+        <div style="font-size:.88rem;color:rgba(255,255,255,.4);margin-top:.5rem;">${ed.date_debut} – ${ed.date_fin}</div>
+        <div style="font-size:.88rem;color:rgba(255,255,255,.4);">📍 ${ed.ville}, ${ed.pays}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;">
+          ${[
+            ['📺','Live non-stop','TikTok, YouTube, Facebook'],
+            ['🌍','Panafricain','Toutes ethnies'],
+            ['❤️','Solidaire','Impact réel']
+          ].map(([ico,t,s])=>`
+            <div style="background:rgba(244,123,32,.08);border:1px solid rgba(244,123,32,.15);border-radius:var(--r2);padding:1rem;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:.4rem;">${ico}</div>
+              <div style="font-size:.78rem;font-weight:700;">${t}</div>
+              <div style="font-size:.7rem;color:var(--gris);">${s}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  // Info list
+  const infoItems = [
+    ['📺', `Format web-téléréalité diffusé en live sur TikTok, YouTube et Facebook — ${ed.duree_jours} jours consécutifs`],
+    ['🌐', 'Compétition internationale : les candidats mobilisent leur communauté pour des actions solidaires'],
+    ['💛', "Le gagnant utilise sa cagnotte pour améliorer la vie d'un de ses abonnés en difficulté"],
+    ['📈', 'Format exportable vers toute l\'Afrique, dès l\'édition Cameroun'],
+  ];
+  const infoList = document.getElementById('concept-info-list');
+  infoItems.forEach(([ico, txt]) => {
+    infoList.innerHTML += `
+      <div style="display:flex;gap:11px;align-items:flex-start;">
+        <div style="width:34px;height:34px;flex-shrink:0;background:rgba(244,123,32,.1);border:1px solid rgba(244,123,32,.18);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;">${ico}</div>
+        <p style="font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.6;">${txt}</p>
+      </div>`;
+  });
+
+  // KPIs
+  const kpis = [
+    [ed.duree_jours, 'Jours de live'],
+    ['3+', 'Plateformes'],
+    ['6+', 'Candidats'],
+  ];
+  const kpisEl = document.getElementById('concept-kpis');
+  kpis.forEach(([val, lbl]) => {
+    kpisEl.innerHTML += `
+      <div style="background:var(--noir3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);padding:1.3rem;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--or);line-height:1;">${val}</div>
+        <div style="font-size:.72rem;color:var(--gris);margin-top:3px;">${lbl}</div>
+      </div>`;
+  });
+}
+
+function buildTimeline(cfg) {
+  const ed = cfg.edition_actuelle;
+  const steps = [
+    ['1️⃣', 'Avant l\'émission', 'Sélection des candidats', 'Influenceurs africains sélectionnés selon leur audience, authenticité et engagement communautaire.'],
+    ['2️⃣', `Jour 1 — ${ed.date_debut}`, 'Entrée dans la villa', `Les candidats intègrent la villa à ${ed.ville}. Les lives démarrent sur toutes les plateformes.`],
+    ['3️⃣', 'Jours 2 à 15', 'Défis & mobilisation', 'Chaque candidat mobilise sa communauté via des défis sociaux, cagnottes et challenges sponsorisés.'],
+    ['4️⃣', `Jour ${ed.duree_jours} — ${ed.date_fin}`, 'Grande finale & impact', "Le gagnant est sacré. Sa cagnotte change concrètement la vie d'un de ses abonnés."],
+  ];
+
+  const tl = document.getElementById('timeline');
+  steps.forEach(([dot, tag, titre, desc], i) => {
+    tl.innerHTML += `
+      <div class="tl-item">
+        <div class="tl-dot">${dot}</div>
+        <div class="tl-body">
+          <div class="tl-tag">${tag}</div>
+          <h4>${titre}</h4>
+          <p>${desc}</p>
+        </div>
+      </div>`;
+  });
+
+  const fonctions = [
+    ['🎯', 'Calcul des points', 'Points selon l\'engagement : votes, partages, dons et défis réussis.'],
+    ['📊', 'Classement quotidien', 'Classement publié chaque jour pour maintenir la tension dramatique.'],
+    ['💰', 'Cagnotte solidaire', 'Les donations des fans alimentent la cagnotte finale humanitaire.'],
+    ['📱', 'Performance digitale', 'Audience analysée en temps réel : vues, abonnements, reach, engagement.'],
+  ];
+  const fonc = document.getElementById('fonctionnement');
+  fonctions.forEach(([ico, titre, desc]) => {
+    fonc.innerHTML += `
+      <div style="background:var(--noir3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);padding:1.5rem;display:flex;gap:1rem;">
+        <div style="width:44px;height:44px;flex-shrink:0;background:rgba(244,123,32,.1);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">${ico}</div>
+        <div>
+          <h4 style="font-weight:700;font-size:.9rem;margin-bottom:3px;">${titre}</h4>
+          <p style="font-size:.78rem;color:var(--gris);line-height:1.55;">${desc}</p>
+        </div>
+      </div>`;
+  });
+}
+
+function buildObjectifs(cfg) {
+  if (!cfg.sections_actives.objectifs) {
+    document.getElementById('sec-objectifs').style.display = 'none'; return;
+  }
+  const grid = document.getElementById('obj-grid');
+  cfg.objectifs.forEach(o => {
+    grid.innerHTML += `
+      <div class="obj-card">
+        <div class="obj-num">${o.numero}</div>
+        <div class="obj-icon">${o.icone}</div>
+        <h3>${o.titre}</h3>
+        <p>${o.description}</p>
+      </div>`;
+  });
+}
+
+function buildEditions(cfg) {
+  if (!cfg.sections_actives.editions_futures) {
+    document.getElementById('sec-editions').style.display = 'none'; return;
+  }
+  const ed = cfg.edition_actuelle;
+  const grid = document.getElementById('editions-grid');
+
+  // Édition actuelle
+  grid.innerHTML += `
+    <div style="background:rgba(244,123,32,.1);border:2px solid var(--or);border-radius:var(--r3);padding:1.5rem 2rem;min-width:180px;">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:.3rem;">EN COURS</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.06em;">${ed.pays}</div>
+      <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:2px;">📍 ${ed.ville}</div>
+    </div>`;
+
+  // Prochaines éditions
+  cfg.editions_futures.forEach(pays => {
+    grid.innerHTML += `
+      <div style="background:var(--noir3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r3);padding:1.5rem 2rem;min-width:160px;opacity:.7;">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-bottom:.3rem;">À VENIR</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.06em;">${pays}</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:2px;">🌍 Prochaine édition</div>
+      </div>`;
+  });
+}
+
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid = Math.ceil(links.length / 2);
+  const socials = Object.entries(cfg.site.reseaux).map(([k,v]) => {
+    const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+    return `<a href="${v}" target="_blank" class="footer-soc">${icons[k]||'🔗'}</a>`;
+  }).join('');
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>${links.slice(0,mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Pages</h4><ul>${links.slice(mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+      <li><a href="contact.html">Devenir Sponsor</a></li>
+    </ul></div>`;
+}
+
+function toggleMob() { document.getElementById('mob-menu').classList.toggle('open'); }
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+{
+  "site": {
+    "nom": "Africa Fox Experience",
+    "slogan": "Et si l'influence était au service du fan ?",
+    "description": "Web-téléréalité panafricaine où l'influence digitale se transforme en impact social concret.",
+    "logo_emoji": "🦊",
+    "couleur_principale": "#F47B20",
+    "email_contact": "contact@africafoxexperience.com",
+    "telephone": "+237 6XX XXX XXX",
+    "reseaux": {
+      "tiktok": "https://tiktok.com/@africafox",
+      "youtube": "https://youtube.com/@africafox",
+      "facebook": "https://facebook.com/africafox"
+    }
+  },
+
+  "edition_actuelle": {
+    "nom": "Les Renards — Édition Cameroun",
+    "pays": "Cameroun",
+    "ville": "Kribi",
+    "date_debut": "2025-02-09",
+    "date_fin": "2025-02-28",
+    "duree_jours": 16,
+    "statut": "a_venir",
+    "description": "16 jours de live dans une villa à Kribi. Des candidats de toutes ethnies africaines cohabitent et mobilisent leur communauté pour des actions solidaires.",
+    "image_hero": "",
+    "image_concept": ""
+  },
+
+  "navigation": {
+    "liens": [
+      { "label": "Accueil",    "url": "index.html",      "actif": true  },
+      { "label": "Concept",    "url": "concept.html",    "actif": true  },
+      { "label": "Packages",   "url": "packages.html",   "actif": true  },
+      { "label": "Budget",     "url": "budget.html",     "actif": true  },
+      { "label": "Candidats",  "url": "candidats.html",  "actif": true  },
+      { "label": "Contact",    "url": "contact.html",    "actif": true  }
+    ],
+    "bouton_cta": {
+      "label": "Devenir Sponsor",
+      "url": "contact.html"
+    }
+  },
+
+  "stats_hero": [
+    { "valeur": "16",   "label": "Jours de live"  },
+    { "valeur": "3+",   "label": "Plateformes"    },
+    { "valeur": "24/7", "label": "Diffusion"       },
+    { "valeur": "∞",    "label": "Impact social"  }
+  ],
+
+  "objectifs": [
+    {
+      "numero": "01",
+      "icone": "🌍",
+      "titre": "Diversité & Cohabitation",
+      "description": "Réunir des jeunes talents africains pour créer un contenu riche, authentique et fédérateur qui célèbre l'unité."
+    },
+    {
+      "numero": "02",
+      "icone": "❤️",
+      "titre": "Impact Social & Solidarité",
+      "description": "Convertir l'influence digitale en actions tangibles : cagnottes, aides, dons et initiatives humanitaires mesurables."
+    },
+    {
+      "numero": "03",
+      "icone": "📱",
+      "titre": "Visibilité & Plateformes",
+      "description": "Propulser les projets via TikTok, YouTube, Facebook et TV — un écosystème moderne et connecté."
+    },
+    {
+      "numero": "04",
+      "icone": "💡",
+      "titre": "Entrepreneuriat & Innovation",
+      "description": "Accompagner les participants dans la transformation de leurs idées en solutions concrètes."
+    },
+    {
+      "numero": "05",
+      "icone": "📈",
+      "titre": "Durabilité & Expansion",
+      "description": "Format exportable soutenu par une audience ultra-active, prêt pour toute l'Afrique."
+    },
+    {
+      "numero": "06",
+      "icone": "🤑",
+      "titre": "ROI pour les Investisseurs",
+      "description": "Format rentable et durable. Retour sur image fort. Investissement attractif panafricain."
+    }
+  ],
+
+  "packages": [
+    {
+      "id": "bronze",
+      "nom": "Bronze",
+      "emoji": "🥉",
+      "prix_fcfa": 1500000,
+      "prix_affiche": "1,5M",
+      "sous_titre": "Package d'entrée",
+      "recommande": false,
+      "exclusif": false,
+      "avantages": [
+        { "inclus": true,  "texte": "Petit logo sur tous les visuels officiels" },
+        { "inclus": true,  "texte": "Mentions ponctuelles pendant les lives" },
+        { "inclus": true,  "texte": "1 défi brandé officiel" },
+        { "inclus": true,  "texte": "Badge officiel Bronze" },
+        { "inclus": true,  "texte": "Logo dans les remerciements finaux" },
+        { "inclus": true,  "texte": "Affichage dans le dossier de presse" },
+        { "inclus": false, "texte": "Placement produit dans la villa" },
+        { "inclus": false, "texte": "Capsule vidéo storytelling" },
+        { "inclus": false, "texte": "Rapport statistique complet" }
+      ]
+    },
+    {
+      "id": "gold",
+      "nom": "Gold",
+      "emoji": "🥇",
+      "prix_fcfa": 6000000,
+      "prix_affiche": "6M",
+      "sous_titre": "Exclusivité totale — 1 seul sponsor",
+      "recommande": true,
+      "exclusif": true,
+      "avantages": [
+        { "inclus": true, "texte": "Grand logo sur tous les visuels officiels" },
+        { "inclus": true, "texte": "Présence continue pendant tous les lives" },
+        { "inclus": true, "texte": "Mention orale quotidienne par le host" },
+        { "inclus": true, "texte": "3 défis brandés officiels" },
+        { "inclus": true, "texte": "Placement produit Premium dans la villa" },
+        { "inclus": true, "texte": "Capsule vidéo storytelling produite & diffusée" },
+        { "inclus": true, "texte": "Communication pré- et post-émission" },
+        { "inclus": true, "texte": "Rapport statistique complet" },
+        { "inclus": true, "texte": "Action sociale conjointe sponsor + émission" },
+        { "inclus": true, "texte": "Exclusivité totale (1 seul Gold)" }
+      ]
+    },
+    {
+      "id": "silver",
+      "nom": "Silver",
+      "emoji": "🥈",
+      "prix_fcfa": 3000000,
+      "prix_affiche": "3M",
+      "sous_titre": "Visibilité renforcée",
+      "recommande": false,
+      "exclusif": false,
+      "avantages": [
+        { "inclus": true,  "texte": "Logo moyen sur tous les visuels officiels" },
+        { "inclus": true,  "texte": "Présence partielle pendant les lives" },
+        { "inclus": true,  "texte": "1 défi brandé officiel" },
+        { "inclus": true,  "texte": "Placement produit Standard" },
+        { "inclus": true,  "texte": "Capsule vidéo diffusée" },
+        { "inclus": true,  "texte": "Communication post-émission" },
+        { "inclus": true,  "texte": "Rapport statistique standard" },
+        { "inclus": true,  "texte": "Badge officiel Silver" },
+        { "inclus": false, "texte": "Exclusivité" },
+        { "inclus": false, "texte": "Action sociale conjointe" }
+      ]
+    }
+  ],
+
+  "budget": {
+    "total_fcfa": 21000000,
+    "periode": "9 – 28 Février 2025",
+    "ville": "Kribi, Cameroun",
+    "postes": [
+      { "categorie": "Logistique", "poste": "Location de la villa",    "description": "Hébergement + espaces de tournage", "montant": 3000000 },
+      { "categorie": "Logistique", "poste": "Générateur",              "description": "Location + carburant",            "montant": 3500000 },
+      { "categorie": "Logistique", "poste": "Électricité & Eau",       "description": "Box internet illimité",           "montant": 1000000 },
+      { "categorie": "Transport",  "poste": "Déplacements équipes",    "description": "Équipes et challenges extérieurs", "montant": 1500000 },
+      { "categorie": "Transport",  "poste": "Location véhicule",       "description": "Véhicule dédié production",       "montant": 1500000 },
+      { "categorie": "Nourriture", "poste": "Courses alimentaires",    "description": "Candidats et équipe",             "montant": 500000  },
+      { "categorie": "Nourriture", "poste": "Restauration",            "description": "Repas et collations",             "montant": 500000  },
+      { "categorie": "Production", "poste": "Matériel audiovisuel",    "description": "Caméras, éclairage, micros",      "montant": 500000  },
+      { "categorie": "Production", "poste": "Décors & Ambiance",       "description": "Mise en scène visuelle",          "montant": 1000000 },
+      { "categorie": "Récompenses","poste": "Cadeaux participation",   "description": "Téléphones + kits de contenu",    "montant": 1500000 },
+      { "categorie": "Récompenses","poste": "Bonus finaliste",         "description": "Aide humanitaire finale",         "montant": 1500000 },
+      { "categorie": "Déplacement","poste": "Billets d'avion",         "description": "Candidats étrangers",            "montant": 5000000 },
+      { "categorie": "Opérationnel","poste": "Frais divers",           "description": "Frais opérationnels divers",     "montant": 1000000 }
+    ]
+  },
+
+  "candidats": [
+    {
+      "id": 1,
+      "nom": "Renard 01",
+      "role": "Créateur de contenu",
+      "description": "Influenceur engagé, forte présence TikTok, communauté active et solidaire.",
+      "image": "",
+      "reseaux": ["TikTok", "Facebook"]
+    },
+    {
+      "id": 2,
+      "nom": "Renard 02",
+      "role": "Influenceuse & Artiste",
+      "description": "Talent polyvalent, créativité débordante, ambassadrice de la diversité africaine.",
+      "image": "",
+      "reseaux": ["TikTok", "Instagram"]
+    },
+    {
+      "id": 3,
+      "nom": "Renard 03",
+      "role": "Entrepreneur Digital",
+      "description": "Entrepreneur inspirant une génération de jeunes Africains ambitieux.",
+      "image": "",
+      "reseaux": ["TikTok", "LinkedIn"]
+    },
+    {
+      "id": 4,
+      "nom": "Renard 04",
+      "role": "Activiste Social",
+      "description": "Voix puissante sur les réseaux, mobilise des milliers pour des causes humanitaires.",
+      "image": "",
+      "reseaux": ["TikTok", "Facebook"]
+    },
+    {
+      "id": 5,
+      "nom": "Renard 05",
+      "role": "Créateur Vidéo",
+      "description": "Spécialiste du storytelling africain. Contenu viral porteur de messages positifs.",
+      "image": "",
+      "reseaux": ["YouTube", "TikTok"]
+    },
+    {
+      "id": 6,
+      "nom": "Renard 06",
+      "role": "Comédien & Influenceur",
+      "description": "Humour, authenticité et engagement. Fédère une communauté massive autour de valeurs positives.",
+      "image": "",
+      "reseaux": ["TikTok", "Facebook"]
+    }
+  ],
+
+  "faq": [
+    {
+      "question": "Quels sont les délais pour devenir sponsor ?",
+      "reponse": "Les dossiers sont acceptés jusqu'à 2 semaines avant le début de l'émission. Les créneaux Gold sont limités — prenez contact dès maintenant."
+    },
+    {
+      "question": "Comment se passe le paiement ?",
+      "reponse": "50% à la signature du contrat, et 50% à J-7 avant le début de l'émission. Des modalités spécifiques peuvent être discutées."
+    },
+    {
+      "question": "Mon entreprise peut-elle sponsoriser si elle n'est pas camerounaise ?",
+      "reponse": "Absolument. Africa Fox Experience est un projet panafricain et international ouvert aux entreprises du monde entier."
+    },
+    {
+      "question": "Y aura-t-il d'autres éditions après Cameroun ?",
+      "reponse": "Oui. Les sponsors de l'édition Cameroun bénéficieront d'une priorité et de tarifs préférentiels pour les prochaines éditions."
+    },
+    {
+      "question": "Puis-je choisir quel candidat porte ma marque ?",
+      "reponse": "Pour le package Gold, une consultation est possible pour aligner votre marque avec les candidats dont le profil correspond à vos valeurs."
+    }
+  ],
+
+  "pourquoi_sponsoriser": [
+    {
+      "icone": "📡",
+      "titre": "Visibilité quotidienne massive",
+      "description": "Présence forte sur TikTok, Facebook et YouTube — 16 jours consécutifs auprès d'une audience jeune et engagée."
+    },
+    {
+      "icone": "💛",
+      "titre": "Image responsable & humaine",
+      "description": "La cagnotte finale transforme concrètement la vie d'un fan. Impact social réel, visible et mesurable."
+    },
+    {
+      "icone": "🎯",
+      "titre": "Branding naturel & authentique",
+      "description": "Défis sponsorisés, placements produits, branding intégré. Votre marque s'inscrit de manière fluide."
+    },
+    {
+      "icone": "🌐",
+      "titre": "Opportunité panafricaine",
+      "description": "L'édition Cameroun ouvre la voie à plusieurs pays africains. Associez-vous dès maintenant."
+    }
+  ],
+
+  "editions_futures": [
+    "Côte d'Ivoire",
+    "Sénégal",
+    "Nigeria",
+    "Ghana",
+    "RD Congo"
+  ],
+
+  "sections_actives": {
+    "hero": true,
+    "countdown": true,
+    "pourquoi_sponsoriser": true,
+    "packages_preview": true,
+    "concept": true,
+    "objectifs": true,
+    "timeline": true,
+    "budget": true,
+    "candidats": true,
+    "faq": true,
+    "contact": true,
+    "editions_futures": true
+  }
+}

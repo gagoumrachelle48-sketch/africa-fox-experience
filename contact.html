@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- HEADER -->
+<div class="page-hdr">
+  <div class="s-label">Contact</div>
+  <h1>PARLONS-EN</h1>
+  <p>Vous souhaitez rejoindre l'aventure ou obtenir plus d'informations ? Notre équipe vous répond sous 24h.</p>
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<section class="sec">
+  <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;" id="contact-grid">
+
+    <!-- COLONNE GAUCHE : infos + FAQ -->
+    <div>
+      <!-- Bloc infos -->
+      <div style="background:rgba(244,123,32,.07);border:1px solid rgba(244,123,32,.15);border-radius:var(--r3);padding:1.8rem;margin-bottom:1.5rem;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.07em;color:var(--or);margin-bottom:1rem;">
+          INFORMATIONS DE CONTACT
+        </div>
+        <div id="contact-infos" style="display:flex;flex-direction:column;gap:.9rem;"></div>
+      </div>
+
+      <!-- Réseaux -->
+      <div style="background:var(--noir3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r3);padding:1.5rem;margin-bottom:1.5rem;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.07em;color:var(--or);margin-bottom:.9rem;">
+          NOUS SUIVRE
+        </div>
+        <div id="reseaux-grid" style="display:flex;gap:.8rem;flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.07em;color:var(--or);margin:1.5rem 0 .8rem;">
+        FAQ — QUESTIONS FRÉQUENTES
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+
+    <!-- COLONNE DROITE : formulaire -->
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.07em;color:var(--or);margin-bottom:1rem;">
+        FORMULAIRE DE PARTENARIAT
+      </div>
+
+      <form class="form-grid" id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" id="f-prenom" placeholder="Jean" required>
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" id="f-nom" placeholder="Dupont" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Entreprise *</label>
+          <input type="text" id="f-entreprise" placeholder="Nom de votre entreprise" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email professionnel *</label>
+          <input type="email" id="f-email" placeholder="vous@entreprise.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Téléphone / WhatsApp</label>
+            <input type="tel" id="f-tel" placeholder="+237 6XX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label>Pays</label>
+            <input type="text" id="f-pays" placeholder="Cameroun…">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Package d'intérêt *</label>
+          <select id="f-package" required>
+            <option value="">Sélectionner un package</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Budget approximatif</label>
+          <select id="f-budget">
+            <option value="">Indiquer votre budget</option>
+            <option>Moins de 1 500 000 FCFA</option>
+            <option>1 500 000 FCFA (Bronze)</option>
+            <option>3 000 000 FCFA (Silver)</option>
+            <option>6 000 000 FCFA (Gold)</option>
+            <option>Plus de 6 000 000 FCFA</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Message / Objectifs</label>
+          <textarea id="f-message" placeholder="Présentez votre entreprise et vos objectifs de partenariat…"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="f-btn">
+          🤝 Envoyer ma demande de partenariat
+        </button>
+        <p class="form-note">📩 Réponse garantie sous 24h · Informations confidentielles</p>
+      </form>
+
+      <!-- Message succès -->
+      <div class="form-success" id="form-success">
+        ✅ Votre demande a bien été envoyée !<br>
+        Notre équipe vous contactera sous 24h.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<style>
+@media(max-width:900px){
+  #contact-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+}
+</style>
+
+<script>
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildInfos(cfg);
+    buildReseaux(cfg);
+    buildFaq(cfg);
+    buildPackageSelect(cfg);
+    buildFooter(cfg);
+    initScrolls();
+    readUrlParams();
+  });
+
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Contact';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul  = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const active = l.url === 'contact.html';
+    ul.innerHTML  += `<li><a href="${l.url}" class="${active?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${active?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML  += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+function buildInfos(cfg) {
+  const site = cfg.site;
+  const ed   = cfg.edition_actuelle;
+  const items = [
+    { ico:'📧', titre:'Email',              val:`<a href="mailto:${site.email_contact}" style="color:var(--gris);transition:color .2s;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='var(--gris)'">${site.email_contact}</a>` },
+    { ico:'📱', titre:'WhatsApp / Téléphone', val:site.telephone },
+    { ico:'📍', titre:'Localisation émission', val:`${ed.ville}, ${ed.pays}` },
+    { ico:'📅', titre:'Période',            val:`${ed.date_debut} → ${ed.date_fin}` },
+  ];
+  const el = document.getElementById('contact-infos');
+  items.forEach(i => {
+    el.innerHTML += `
+      <div style="display:flex;gap:1rem;align-items:flex-start;">
+        <div style="width:44px;height:44px;flex-shrink:0;background:rgba(244,123,32,.1);border:1px solid rgba(244,123,32,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">${i.ico}</div>
+        <div>
+          <div style="font-size:.82rem;font-weight:700;margin-bottom:2px;">${i.titre}</div>
+          <div style="font-size:.82rem;color:var(--gris);">${i.val}</div>
+        </div>
+      </div>`;
+  });
+}
+
+function buildReseaux(cfg) {
+  const icons  = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+  const labels = {tiktok:'TikTok',youtube:'YouTube',facebook:'Facebook',instagram:'Instagram'};
+  const el = document.getElementById('reseaux-grid');
+  Object.entries(cfg.site.reseaux).forEach(([k,v]) => {
+    el.innerHTML += `
+      <a href="${v}" target="_blank"
+         style="display:flex;align-items:center;gap:7px;background:var(--noir4);border:1px solid rgba(255,255,255,.08);padding:8px 14px;border-radius:var(--r);font-size:.8rem;color:rgba(255,255,255,.6);transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--or)';this.style.color='var(--or)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,.08)';this.style.color='rgba(255,255,255,.6)'">
+        <span>${icons[k]||'🔗'}</span> ${labels[k]||k}
+      </a>`;
+  });
+}
+
+function buildFaq(cfg) {
+  const el = document.getElementById('faq-list');
+  cfg.faq.forEach(f => {
+    el.innerHTML += `
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span>${f.question}</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-body"><p>${f.reponse}</p></div>
+      </div>`;
+  });
+}
+
+function buildPackageSelect(cfg) {
+  const sel = document.getElementById('f-package');
+  cfg.packages.forEach(p => {
+    sel.innerHTML += `<option value="${p.nom}">${p.emoji} ${p.nom} — ${p.prix_affiche} FCFA</option>`;
+  });
+  sel.innerHTML += `<option value="Info">💬 Renseignement général</option>`;
+}
+
+/* Pré-remplissage depuis URL ex: contact.html?package=Gold */
+function readUrlParams() {
+  const params = new URLSearchParams(window.location.search);
+  const pkg = params.get('package');
+  if (pkg) {
+    const sel = document.getElementById('f-package');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value.toLowerCase() === pkg.toLowerCase()) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+  }
+}
+
+/* FAQ accordion */
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* Envoi formulaire Formspree */
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('f-btn');
+  btn.textContent = '⏳ Envoi en cours…';
+  btn.disabled = true;
+
+  const prenom = document.getElementById('f-prenom').value;
+  const nom    = document.getElementById('f-nom').value;
+
+  const data = {
+    nom:        prenom + ' ' + nom,
+    entreprise: document.getElementById('f-entreprise').value,
+    email:      document.getElementById('f-email').value,
+    tel:        document.getElementById('f-tel').value || 'Non renseigné',
+    pays:       document.getElementById('f-pays').value || 'Non renseigné',
+    package:    document.getElementById('f-package').value,
+    budget:     document.getElementById('f-budget').value || 'Non renseigné',
+    message:    document.getElementById('f-message').value || 'Aucun message',
+  };
+
+  fetch('https://formspree.io/f/mdayaqbg', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  .then(r => {
+    if (r.ok) showSuccess();
+    else throw new Error();
+  })
+  .catch(() => {
+    btn.textContent = '❌ Erreur — Réessayez';
+    btn.disabled = false;
+  });
+}
+
+function showSuccess() {
+  document.getElementById('contact-form').style.display = 'none';
+  const s = document.getElementById('form-success');
+  s.style.display = 'block';
+  s.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid   = Math.ceil(links.length / 2);
+  const socials = Object.entries(cfg.site.reseaux).map(([k,v]) => {
+    const icons = {tiktok:'🎵',youtube:'▶️',facebook:'📘',instagram:'📸'};
+    return `<a href="${v}" target="_blank" class="footer-soc">${icons[k]||'🔗'}</a>`;
+  }).join('');
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>${links.slice(0,mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Pages</h4><ul>${links.slice(mid).map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+      <li><a href="contact.html">Devenir Sponsor</a></li>
+    </ul></div>`;
+}
+
+function toggleMob() { document.getElementById('mob-menu').classList.toggle('open'); }
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

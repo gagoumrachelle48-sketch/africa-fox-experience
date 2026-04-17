@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Fox Experience — Accueil</title>
+<meta name="description" content="Web-téléréalité panafricaine où l'influence digitale se transforme en impact social concret.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="location.href='index.html'">
+    <div class="nav-fox" id="nav-logo">🦊</div>
+    <div class="nav-name" id="nav-nom">AFRICA FOX<span>EXPERIENCE</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-menu" id="mob-menu"></div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 5vw 60px;position:relative;overflow:hidden;background:var(--noir);">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 65% 70% at 75% 40%,rgba(244,123,32,.13),transparent 70%);"></div>
+  <div style="position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(244,123,32,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(244,123,32,.8) 1px,transparent 1px);background-size:55px 55px;"></div>
+
+  <div style="position:relative;z-index:2;">
+    <div id="hero-tag" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(244,123,32,.35);background:rgba(244,123,32,.08);color:var(--or2);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:1.6rem;">
+      <span style="width:7px;height:7px;background:var(--or);border-radius:50%;animation:blink 1.6s infinite;"></span>
+      <span id="hero-edition"></span>
+    </div>
+    <h1 id="hero-h1" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,8rem);line-height:.92;letter-spacing:.03em;margin-bottom:1.3rem;"></h1>
+    <p id="hero-desc" style="font-size:1rem;font-weight:300;line-height:1.75;color:rgba(255,255,255,.55);max-width:480px;margin-bottom:2rem;"></p>
+    <div style="display:flex;gap:.9rem;flex-wrap:wrap;" id="hero-btns"></div>
+
+    <!-- STATS -->
+    <div id="hero-stats" style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);overflow:hidden;background:rgba(8,8,8,.5);backdrop-filter:blur(8px);margin-top:2.5rem;"></div>
+  </div>
+
+  <!-- IMAGE HERO -->
+  <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:center;" id="hero-img-wrap"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+<!-- COUNTDOWN -->
+<div class="cd-strip" id="countdown-strip">
+  <div class="cd-left">
+    <h3>⏳ COMPTE À REBOURS — DÉBUT DE L'ÉMISSION</h3>
+    <p id="cd-info"></p>
+  </div>
+  <div class="cd-units">
+    <div class="cdu"><span class="cdu-n" id="cd-j">--</span><div class="cdu-l">Jours</div></div>
+    <div class="cdu"><span class="cdu-n" id="cd-h">--</span><div class="cdu-l">Heures</div></div>
+    <div class="cdu"><span class="cdu-n" id="cd-m">--</span><div class="cdu-l">Mins</div></div>
+    <div class="cdu"><span class="cdu-n" id="cd-s">--</span><div class="cdu-l">Secs</div></div>
+  </div>
+  <a href="contact.html" class="btn btn-or">Rejoindre maintenant →</a>
+</div>
+
+<!-- POURQUOI SPONSORISER -->
+<section class="sec sec-dark" id="sec-pourquoi">
+  <div class="s-label">Pourquoi nous rejoindre</div>
+  <h2 class="s-title">DEVENEZ PARTENAIRE<br>D'UNE AVENTURE AFRICAINE</h2>
+  <p class="s-desc">Soutenir Africa Fox Experience, c'est s'associer à un mouvement qui transforme l'influence digitale en bien commun.</p>
+  <div class="grid-2" id="why-grid"></div>
+</section>
+
+<!-- PACKAGES PREVIEW -->
+<section class="sec" id="sec-packages">
+  <div class="s-label">Sponsoring</div>
+  <h2 class="s-title">NOS PACKAGES</h2>
+  <p class="s-desc">Trois niveaux de partenariat adaptés à vos objectifs de visibilité.</p>
+  <div class="pkg-grid" id="pkg-preview"></div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="packages.html" class="btn btn-or">Voir tous les détails →</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>PRÊTS À CHANGER DES VIES ENSEMBLE ?</h2>
+  <p id="cta-desc"></p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn btn-white">📧 Nous contacter</a>
+    <a href="packages.html" class="btn btn-white-o">Voir les packages</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <p>© 2025 <span id="footer-nom"></span> · Tous droits réservés</p>
+    <p>Fait avec ❤️ pour l'<span>Afrique</span></p>
+  </div>
+</footer>
+
+<style>
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr!important;padding-top:90px!important;}
+  #hero-img-wrap{display:none!important;}
+  #hero-stats{grid-template-columns:repeat(2,1fr)!important;}
+}
+</style>
+
+<script>
+// ═══ CHARGEMENT CONFIG ═══
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => {
+    buildNav(cfg);
+    buildHero(cfg);
+    buildTicker(cfg);
+    buildCountdown(cfg);
+    buildWhy(cfg);
+    buildPackagesPreview(cfg);
+    buildFooter(cfg);
+    buildCTA(cfg);
+    initScrolls();
+  })
+  .catch(() => {
+    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#F47B20;font-size:1.2rem;">⚠️ Fichier config.json introuvable. Place-le dans le même dossier.</div>';
+  });
+
+// ═══ NAV ═══
+function buildNav(cfg) {
+  document.title = cfg.site.nom + ' — Accueil';
+  document.getElementById('nav-logo').textContent = cfg.site.logo_emoji;
+  document.getElementById('nav-nom').innerHTML = cfg.site.nom.replace(' ', '<br>') + '<span>EXPERIENCE</span>';
+
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mob-menu');
+  links.forEach(l => {
+    const isActive = l.url === 'index.html';
+    ul.innerHTML += `<li><a href="${l.url}" class="${isActive?'active':''}">${l.label}</a></li>`;
+    mob.innerHTML += `<a href="${l.url}" class="${isActive?'active':''}">${l.label}</a>`;
+  });
+  ul.innerHTML += `<li><a href="${cfg.navigation.bouton_cta.url}" class="nav-cta">${cfg.navigation.bouton_cta.label}</a></li>`;
+  mob.innerHTML += `<a href="${cfg.navigation.bouton_cta.url}" class="mob-cta">→ ${cfg.navigation.bouton_cta.label}</a>`;
+}
+
+// ═══ HERO ═══
+function buildHero(cfg) {
+  const ed = cfg.edition_actuelle;
+  const site = cfg.site;
+
+  document.getElementById('hero-edition').textContent =
+    `🎬 ${ed.nom} · ${ed.ville} · ${formatDate(ed.date_debut)}`;
+
+  const slogan = site.slogan.split(' ');
+  const mid = Math.floor(slogan.length / 2);
+  const line1 = slogan.slice(0, 3).join(' ');
+  const line2 = slogan.slice(3, 5).join(' ');
+  const line3 = slogan.slice(5).join(' ');
+  document.getElementById('hero-h1').innerHTML =
+    `${line1}<br><span style="color:var(--or)">${line2}</span><br><span style="-webkit-text-stroke:2px rgba(255,255,255,.18);color:transparent;">${line3}</span><br>DU FAN&nbsp;?`;
+
+  document.getElementById('hero-desc').textContent = ed.description;
+
+  document.getElementById('hero-btns').innerHTML = `
+    <a href="packages.html" class="btn btn-or">🤝 Voir les packages</a>
+    <a href="concept.html" class="btn btn-ghost">Découvrir l'émission</a>`;
+
+  // Stats
+  const statsEl = document.getElementById('hero-stats');
+  cfg.stats_hero.forEach((s, i) => {
+    statsEl.innerHTML += `
+      <div style="padding:1.3rem 1.5rem;border-right:${i<3?'1px solid rgba(255,255,255,.08)':'none'};transition:background .3s;" onmouseover="this.style.background='rgba(244,123,32,.07)'" onmouseout="this.style.background=''">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--or);line-height:1;">${s.valeur}</div>
+        <div style="font-size:.7rem;color:var(--gris);margin-top:2px;">${s.label}</div>
+      </div>`;
+  });
+
+  // Image hero si définie
+  if (ed.image_hero) {
+    document.getElementById('hero-img-wrap').innerHTML = `
+      <img src="${ed.image_hero}" alt="Africa Fox Experience"
+        style="width:100%;max-height:560px;object-fit:cover;object-position:center top;border-radius:var(--r3);box-shadow:0 30px 80px rgba(0,0,0,.5);">`;
+  } else {
+    document.getElementById('hero-img-wrap').innerHTML = `
+      <div style="width:100%;height:420px;background:linear-gradient(135deg,rgba(244,123,32,.15),rgba(244,123,32,.05));border-radius:var(--r3);border:1px solid rgba(244,123,32,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+        <div style="font-size:5rem;">${site.logo_emoji}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.1em;color:var(--or);">${ed.ville}, ${ed.pays}</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.4);">${ed.date_debut} → ${ed.date_fin}</div>
+      </div>`;
+  }
+}
+
+function formatDate(d) {
+  const date = new Date(d);
+  return date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+}
+
+// ═══ TICKER ═══
+function buildTicker(cfg) {
+  const ed = cfg.edition_actuelle;
+  const items = [
+    `🦊 ${cfg.site.nom}`,
+    `📍 ${ed.ville.toUpperCase()}, ${ed.pays.toUpperCase()}`,
+    `📅 ${ed.date_debut} – ${ed.date_fin}`,
+    `🔴 LIVE SUR <b>TIKTOK</b>`,
+    `🔴 LIVE SUR <b>YOUTUBE</b>`,
+    `🔴 LIVE SUR <b>FACEBOOK</b>`,
+    `🤝 DEVENEZ <b>SPONSOR</b>`,
+    `❤️ IMPACT SOCIAL RÉEL`,
+    `🌍 FORMAT <b>PANAFRICAIN</b>`,
+  ];
+  let h = '';
+  for (let i = 0; i < 3; i++) items.forEach(t => { h += `<span class="ticker-item">${t}</span>`; });
+  document.getElementById('ticker').innerHTML = h;
+}
+
+// ═══ COUNTDOWN ═══
+function buildCountdown(cfg) {
+  const ed = cfg.edition_actuelle;
+  document.getElementById('cd-info').textContent =
+    `📅 ${ed.date_debut} · 📍 ${ed.ville}, ${ed.pays}`;
+
+  function update() {
+    const diff = new Date(ed.date_debut + 'T00:00:00').getTime() - Date.now();
+    const set = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(Math.max(0, v)).padStart(2, '0');
+    };
+    if (diff <= 0) { set('cd-j',0); set('cd-h',0); set('cd-m',0); set('cd-s',0); return; }
+    set('cd-j', Math.floor(diff / 86400000));
+    set('cd-h', Math.floor(diff % 86400000 / 3600000));
+    set('cd-m', Math.floor(diff % 3600000 / 60000));
+    set('cd-s', Math.floor(diff % 60000 / 1000));
+  }
+  update();
+  setInterval(update, 1000);
+
+  if (!cfg.sections_actives.countdown) {
+    document.getElementById('countdown-strip').style.display = 'none';
+  }
+}
+
+// ═══ POURQUOI SPONSORISER ═══
+function buildWhy(cfg) {
+  if (!cfg.sections_actives.pourquoi_sponsoriser) {
+    document.getElementById('sec-pourquoi').style.display = 'none'; return;
+  }
+  const grid = document.getElementById('why-grid');
+  cfg.pourquoi_sponsoriser.forEach(w => {
+    grid.innerHTML += `
+      <div class="card" style="display:flex;gap:1.2rem;">
+        <div class="card-icon">${w.icone}</div>
+        <div>
+          <h3 style="font-size:.93rem;font-weight:700;margin-bottom:5px;">${w.titre}</h3>
+          <p style="font-size:.82rem;color:var(--gris);line-height:1.6;">${w.description}</p>
+        </div>
+      </div>`;
+  });
+}
+
+// ═══ PACKAGES PREVIEW ═══
+function buildPackagesPreview(cfg) {
+  if (!cfg.sections_actives.packages_preview) {
+    document.getElementById('sec-packages').style.display = 'none'; return;
+  }
+  const grid = document.getElementById('pkg-preview');
+  cfg.packages.forEach(p => {
+    grid.innerHTML += `
+      <div class="pkg-card ${p.id}" style="text-align:center;padding:2rem;">
+        ${p.recommande ? '<div class="pkg-badge">⭐ RECOMMANDÉ</div>' : ''}
+        <div style="font-size:2.5rem;margin-bottom:.7rem;">${p.emoji}</div>
+        <div class="pkg-tier">${p.nom}</div>
+        <div class="pkg-price"><sup>FCFA </sup>${p.prix_affiche}</div>
+        <p style="font-size:.82rem;color:var(--gris);margin:1rem 0 1.5rem;line-height:1.5;">
+          ${p.avantages.filter(a=>a.inclus).slice(0,3).map(a=>a.texte).join(' · ')}
+        </p>
+        <a href="packages.html" class="pkg-btn">Voir les détails →</a>
+      </div>`;
+  });
+}
+
+// ═══ CTA ═══
+function buildCTA(cfg) {
+  document.getElementById('cta-desc').textContent =
+    `Rejoignez l'aventure ${cfg.site.nom} et faites de votre marque un acteur de changement sur le continent africain.`;
+}
+
+// ═══ FOOTER ═══
+function buildFooter(cfg) {
+  document.getElementById('footer-nom').textContent = cfg.site.nom;
+  const links = cfg.navigation.liens.filter(l => l.actif);
+  const mid = Math.ceil(links.length / 2);
+  const col1 = links.slice(0, mid);
+  const col2 = links.slice(mid);
+
+  const socials = Object.entries(cfg.site.reseaux).map(([k, v]) => {
+    const icons = { tiktok:'🎵', youtube:'▶️', facebook:'📘', instagram:'📸', twitter:'🐦' };
+    return `<a href="${v}" target="_blank" class="footer-soc" title="${k}">${icons[k]||'🔗'}</a>`;
+  }).join('');
+
+  document.getElementById('footer-grid').innerHTML = `
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-fox">${cfg.site.logo_emoji}</div>
+        <div class="nav-name">${cfg.site.nom}<span>EXPERIENCE</span></div>
+      </div>
+      <p>${cfg.site.description}</p>
+      <div class="footer-socials">${socials}</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>${col1.map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>${col2.map(l=>`<li><a href="${l.url}">${l.label}</a></li>`).join('')}</ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:${cfg.site.email_contact}">${cfg.site.email_contact}</a></li>
+        <li><a href="contact.html">Devenir Sponsor</a></li>
+        <li><a href="contact.html">FAQ</a></li>
+      </ul>
+    </div>`;
+}
+
+// ═══ UTILITAIRES ═══
+function toggleMob() {
+  document.getElementById('mob-menu').classList.toggle('open');
+}
+
+function initScrolls() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+}
+</script>
+</body>
+</html>

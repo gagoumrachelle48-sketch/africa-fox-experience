@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Africa Fox Experience</title>
+<style>
+:root {
+  --or:#F47B20; --or2:#FF9640; --or3:#C85E10;
+  --noir:#080808; --noir2:#111; --noir3:#1A1A1A; --noir4:#242424;
+  --blanc:#FAFAFA; --gris:#888; --gris2:#444;
+  --success:#22c55e; --danger:#ef4444; --info:#3b82f6;
+  --r:8px; --r2:16px;
+  --sor:0 8px 32px rgba(244,123,32,.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;}
+body{font-family:'Segoe UI',sans-serif;background:var(--noir2);color:var(--blanc);display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--noir);
+  border-right:1px solid rgba(255,255,255,.06);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;z-index:100;
+  transition:transform .3s;
+}
+.sidebar-logo{
+  padding:1.4rem 1.2rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:10px;
+}
+.sidebar-fox{
+  width:36px;height:36px;background:var(--or);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.sidebar-name{font-size:.85rem;font-weight:700;line-height:1.2;}
+.sidebar-name span{color:var(--or);display:block;font-size:.7rem;font-weight:400;opacity:.7;}
+.sidebar-nav{flex:1;padding:1rem 0;overflow-y:auto;}
+.nav-section{
+  font-size:.62rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gris);
+  padding:.5rem 1.2rem;margin-top:.5rem;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:.7rem 1.2rem;font-size:.82rem;
+  color:rgba(255,255,255,.55);cursor:pointer;
+  transition:all .2s;border-left:2px solid transparent;
+}
+.nav-item:hover{color:var(--blanc);background:rgba(255,255,255,.04);}
+.nav-item.active{color:var(--or);background:rgba(244,123,32,.08);border-left-color:var(--or);}
+.nav-item .ico{font-size:1rem;width:20px;text-align:center;}
+.sidebar-footer{
+  padding:1rem 1.2rem;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-size:.75rem;color:var(--gris);
+}
+
+/* ── MAIN ── */
+#main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* ── TOPBAR ── */
+#topbar{
+  background:var(--noir);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:.9rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+#topbar h1{font-size:1rem;font-weight:600;}
+.topbar-actions{display:flex;gap:.8rem;align-items:center;}
+.btn-save{
+  background:var(--or);color:#fff;
+  border:none;padding:8px 18px;border-radius:var(--r);
+  font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .2s;box-shadow:var(--sor);
+}
+.btn-save:hover{background:var(--or3);transform:translateY(-1px);}
+.btn-save:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-preview{
+  background:rgba(255,255,255,.07);color:var(--blanc);
+  border:1px solid rgba(255,255,255,.12);
+  padding:8px 18px;border-radius:var(--r);
+  font-size:.82rem;cursor:pointer;transition:all .2s;
+}
+.btn-preview:hover{border-color:var(--or);color:var(--or);}
+.save-status{font-size:.75rem;color:var(--gris);}
+.save-status.ok{color:var(--success);}
+.save-status.err{color:var(--danger);}
+
+/* ── CONTENT ── */
+#content{flex:1;padding:2rem;overflow-y:auto;}
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ── CARDS ── */
+.admin-card{
+  background:var(--noir3);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r2);padding:1.5rem;margin-bottom:1.2rem;
+}
+.admin-card h3{
+  font-size:.85rem;font-weight:700;color:var(--or);
+  margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;
+}
+
+/* ── FORM ELEMENTS ── */
+.field{margin-bottom:1rem;}
+.field label{
+  display:block;font-size:.7rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:5px;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--noir4);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:9px 12px;
+  font-size:.85rem;color:var(--blanc);
+  font-family:inherit;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--or);box-shadow:0 0 0 3px rgba(244,123,32,.1);
+}
+.field textarea{resize:vertical;min-height:80px;}
+.field select option{background:var(--noir2);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+/* ── TOGGLE ── */
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-label{font-size:.83rem;color:rgba(255,255,255,.7);}
+.toggle-desc{font-size:.72rem;color:var(--gris);margin-top:2px;}
+.toggle{
+  position:relative;width:40px;height:22px;flex-shrink:0;
+}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-track{
+  position:absolute;inset:0;
+  background:var(--gris2);border-radius:11px;
+  cursor:pointer;transition:background .2s;
+}
+.toggle input:checked + .toggle-track{background:var(--or);}
+.toggle-track::after{
+  content:'';position:absolute;
+  width:16px;height:16px;left:3px;top:3px;
+  background:#fff;border-radius:50%;
+  transition:transform .2s;
+}
+.toggle input:checked + .toggle-track::after{transform:translateX(18px);}
+
+/* ── LIST ITEMS (candidats, packages, FAQ) ── */
+.list-item{
+  background:var(--noir4);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:1rem 1.2rem;
+  margin-bottom:.8rem;
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;
+}
+.list-item-title{font-size:.85rem;font-weight:600;margin-bottom:3px;}
+.list-item-sub{font-size:.75rem;color:var(--gris);}
+.list-actions{display:flex;gap:.5rem;}
+.btn-edit,.btn-del{
+  border:none;border-radius:var(--r);
+  padding:5px 12px;font-size:.75rem;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.btn-edit{background:rgba(59,130,246,.15);color:#93c5fd;}
+.btn-edit:hover{background:rgba(59,130,246,.3);}
+.btn-del{background:rgba(239,68,68,.15);color:#fca5a5;}
+.btn-del:hover{background:rgba(239,68,68,.3);}
+.btn-add{
+  background:rgba(244,123,32,.12);color:var(--or);
+  border:1px dashed rgba(244,123,32,.3);
+  border-radius:var(--r);padding:9px;
+  font-size:.82rem;cursor:pointer;width:100%;
+  font-family:inherit;transition:all .2s;margin-top:.5rem;
+}
+.btn-add:hover{background:rgba(244,123,32,.2);}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  z-index:200;display:none;align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--noir3);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r2);padding:1.8rem;width:100%;max-width:520px;
+  max-height:90vh;overflow-y:auto;
+}
+.modal h3{font-size:.95rem;font-weight:700;color:var(--or);margin-bottom:1.2rem;}
+.modal-actions{display:flex;gap:.8rem;justify-content:flex-end;margin-top:1.2rem;}
+.btn-cancel{
+  background:rgba(255,255,255,.06);color:var(--blanc);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:8px 16px;
+  font-size:.82rem;cursor:pointer;
+}
+.btn-confirm{
+  background:var(--or);color:#fff;border:none;
+  border-radius:var(--r);padding:8px 20px;
+  font-size:.82rem;font-weight:700;cursor:pointer;
+}
+
+/* ── DASHBOARD HOME ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.stat-card{
+  background:var(--noir3);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r2);padding:1.2rem;
+}
+.stat-val{font-size:1.8rem;font-weight:700;color:var(--or);line-height:1;}
+.stat-lbl{font-size:.72rem;color:var(--gris);margin-top:4px;}
+.activity-item{
+  display:flex;align-items:center;gap:12px;
+  padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:.8rem;color:rgba(255,255,255,.6);
+}
+.activity-item:last-child{border-bottom:none;}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0;}
+
+/* ── EXPORT ── */
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.export-card{
+  background:var(--noir4);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:1.2rem;cursor:pointer;
+  transition:border-color .2s;text-align:center;
+}
+.export-card:hover{border-color:var(--or);}
+.export-icon{font-size:2rem;margin-bottom:.5rem;}
+.export-card h4{font-size:.82rem;font-weight:700;margin-bottom:.3rem;}
+.export-card p{font-size:.72rem;color:var(--gris);}
+
+/* ── ALERT ── */
+.alert{
+  padding:.8rem 1rem;border-radius:var(--r);
+  font-size:.82rem;margin-bottom:1rem;display:none;
+}
+.alert.show{display:block;}
+.alert-success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#86efac;}
+.alert-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5;}
+
+/* ── MOB TOGGLE ── */
+.mob-toggle{display:none;position:fixed;top:12px;left:12px;z-index:200;
+  width:38px;height:38px;background:var(--or);border-radius:50%;border:none;
+  font-size:1.1rem;cursor:pointer;}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  .mob-toggle{display:flex;align-items:center;justify-content:center;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .field-row,.field-row-3{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-fox">🦊</div>
+    <div class="sidebar-name">Admin Panel<span>Africa Fox Experience</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Tableau de bord</div>
+    <div class="nav-item active" onclick="showPanel('dashboard')"><span class="ico">📊</span> Accueil</div>
+
+    <div class="nav-section">Site</div>
+    <div class="nav-item" onclick="showPanel('general')"><span class="ico">⚙️</span> Paramètres généraux</div>
+    <div class="nav-item" onclick="showPanel('edition')"><span class="ico">🎬</span> Édition actuelle</div>
+    <div class="nav-item" onclick="showPanel('sections')"><span class="ico">👁️</span> Sections actives</div>
+
+    <div class="nav-section">Contenu</div>
+    <div class="nav-item" onclick="showPanel('packages')"><span class="ico">🎯</span> Packages sponsoring</div>
+    <div class="nav-item" onclick="showPanel('candidats')"><span class="ico">👥</span> Candidats</div>
+    <div class="nav-item" onclick="showPanel('faq')"><span class="ico">❓</span> FAQ</div>
+    <div class="nav-item" onclick="showPanel('objectifs')"><span class="ico">🌍</span> Objectifs</div>
+    <div class="nav-item" onclick="showPanel('budget')"><span class="ico">💰</span> Budget</div>
+
+    <div class="nav-section">Outils</div>
+    <div class="nav-item" onclick="showPanel('export')"><span class="ico">📦</span> Export / Import</div>
+  </nav>
+  <div class="sidebar-footer">
+    v1.0 · <a href="index.html" target="_blank" style="color:var(--or);">Voir le site →</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <h1 id="panel-title">Tableau de bord</h1>
+    <div class="topbar-actions">
+      <span class="save-status" id="save-status">Non sauvegardé</span>
+      <button class="btn-preview" onclick="window.open('index.html','_blank')">👁 Aperçu</button>
+      <button class="btn-save" id="btn-save" onclick="saveConfig()">💾 Sauvegarder</button>
+    </div>
+  </div>
+
+  <div id="content">
+    <div class="alert alert-success" id="alert-ok">✅ Configuration sauvegardée avec succès !</div>
+    <div class="alert alert-error"   id="alert-err">❌ Erreur lors de la sauvegarde.</div>
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="stats-grid" id="dash-stats"></div>
+      <div class="admin-card">
+        <h3>📋 Guide rapide</h3>
+        <div style="display:flex;flex-direction:column;gap:.7rem;">
+          <div class="activity-item"><div class="activity-dot"></div>Modifier un texte → onglet correspondant → Sauvegarder</div>
+          <div class="activity-item"><div class="activity-dot"></div>Changer la date de l'émission → Édition actuelle</div>
+          <div class="activity-item"><div class="activity-dot"></div>Activer / désactiver une section → Sections actives</div>
+          <div class="activity-item"><div class="activity-dot"></div>Ajouter un candidat → Candidats → + Ajouter</div>
+          <div class="activity-item"><div class="activity-dot"></div>Modifier les prix → Packages sponsoring</div>
+          <div class="activity-item"><div class="activity-dot"></div>Toujours cliquer Sauvegarder après modification</div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>⚠️ Important — Comment sauvegarder</h3>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.7;">
+          Ce dashboard modifie le fichier <code style="background:var(--noir4);padding:2px 6px;border-radius:4px;">config.json</code> localement dans ton navigateur.
+          Pour appliquer les changements sur le site en ligne, tu dois <strong style="color:var(--or);">télécharger le fichier config.json</strong> (onglet Export)
+          et le remplacer sur Netlify.
+        </p>
+      </div>
+    </div>
+
+    <!-- ══ GÉNÉRAL ══ -->
+    <div class="panel" id="panel-general">
+      <div class="admin-card">
+        <h3>⚙️ Informations du site</h3>
+        <div class="field"><label>Nom du site</label><input type="text" id="g-nom"></div>
+        <div class="field"><label>Slogan principal</label><input type="text" id="g-slogan"></div>
+        <div class="field"><label>Description courte</label><textarea id="g-desc"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label>Emoji / Logo</label><input type="text" id="g-logo" maxlength="4"></div>
+          <div class="field"><label>Couleur principale (hex)</label><input type="text" id="g-couleur" placeholder="#F47B20"></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>📬 Coordonnées</h3>
+        <div class="field-row">
+          <div class="field"><label>Email de contact</label><input type="email" id="g-email"></div>
+          <div class="field"><label>Téléphone / WhatsApp</label><input type="text" id="g-tel"></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>📱 Réseaux sociaux</h3>
+        <div class="field"><label>TikTok (URL)</label><input type="url" id="g-tiktok" placeholder="https://tiktok.com/@africafox"></div>
+        <div class="field"><label>YouTube (URL)</label><input type="url" id="g-youtube" placeholder="https://youtube.com/@africafox"></div>
+        <div class="field"><label>Facebook (URL)</label><input type="url" id="g-facebook" placeholder="https://facebook.com/africafox"></div>
+      </div>
+    </div>
+
+    <!-- ══ ÉDITION ══ -->
+    <div class="panel" id="panel-edition">
+      <div class="admin-card">
+        <h3>🎬 Édition actuelle</h3>
+        <div class="field"><label>Nom de l'édition</label><input type="text" id="e-nom"></div>
+        <div class="field-row">
+          <div class="field"><label>Pays</label><input type="text" id="e-pays"></div>
+          <div class="field"><label>Ville</label><input type="text" id="e-ville"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Date de début</label><input type="date" id="e-debut"></div>
+          <div class="field"><label>Date de fin</label><input type="date" id="e-fin"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Durée (jours)</label><input type="number" id="e-duree" min="1"></div>
+          <div class="field"><label>Statut</label>
+            <select id="e-statut">
+              <option value="a_venir">À venir</option>
+              <option value="en_cours">En cours</option>
+              <option value="termine">Terminé</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Description de l'édition</label><textarea id="e-desc" style="min-height:100px;"></textarea></div>
+        <div class="field"><label>Image hero (URL ou chemin)</label><input type="text" id="e-img-hero" placeholder="images/hero.jpg"></div>
+        <div class="field"><label>Image concept (URL ou chemin)</label><input type="text" id="e-img-concept" placeholder="images/concept.jpg"></div>
+      </div>
+      <div class="admin-card">
+        <h3>🌍 Éditions futures</h3>
+        <div id="editions-list"></div>
+        <button class="btn-add" onclick="addEditionFuture()">+ Ajouter un pays</button>
+      </div>
+    </div>
+
+    <!-- ══ SECTIONS ══ -->
+    <div class="panel" id="panel-sections">
+      <div class="admin-card">
+        <h3>👁️ Activer / Désactiver les sections</h3>
+        <p style="font-size:.78rem;color:var(--gris);margin-bottom:1rem;">
+          Désactiver une section la masque du site public sans supprimer son contenu.
+        </p>
+        <div id="sections-list"></div>
+      </div>
+    </div>
+
+    <!-- ══ PACKAGES ══ -->
+    <div class="panel" id="panel-packages">
+      <div class="admin-card">
+        <h3>🎯 Packages de sponsoring</h3>
+        <div id="packages-list"></div>
+      </div>
+    </div>
+
+    <!-- ══ CANDIDATS ══ -->
+    <div class="panel" id="panel-candidats">
+      <div class="admin-card">
+        <h3>👥 Gestion des candidats</h3>
+        <div id="candidats-list"></div>
+        <button class="btn-add" onclick="openModal('candidat', null)">+ Ajouter un candidat</button>
+      </div>
+    </div>
+
+    <!-- ══ FAQ ══ -->
+    <div class="panel" id="panel-faq">
+      <div class="admin-card">
+        <h3>❓ Questions fréquentes</h3>
+        <div id="faq-list"></div>
+        <button class="btn-add" onclick="openModal('faq', null)">+ Ajouter une question</button>
+      </div>
+    </div>
+
+    <!-- ══ OBJECTIFS ══ -->
+    <div class="panel" id="panel-objectifs">
+      <div class="admin-card">
+        <h3>🌍 Objectifs stratégiques</h3>
+        <div id="objectifs-list"></div>
+      </div>
+    </div>
+
+    <!-- ══ BUDGET ══ -->
+    <div class="panel" id="panel-budget">
+      <div class="admin-card">
+        <h3>💰 Paramètres budget</h3>
+        <div class="field-row">
+          <div class="field"><label>Total prévisionnel (FCFA)</label><input type="number" id="b-total"></div>
+          <div class="field"><label>Période</label><input type="text" id="b-periode" placeholder="9 – 28 Février 2025"></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>📋 Postes de dépenses</h3>
+        <div id="budget-list"></div>
+        <button class="btn-add" onclick="openModal('budget', null)">+ Ajouter un poste</button>
+      </div>
+    </div>
+
+    <!-- ══ EXPORT ══ -->
+    <div class="panel" id="panel-export">
+      <div class="admin-card">
+        <h3>📦 Export / Import</h3>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:1.5rem;">
+          Télécharge le fichier <code style="background:var(--noir4);padding:2px 6px;border-radius:4px;">config.json</code> mis à jour
+          et remplace l'ancien sur Netlify pour mettre le site en ligne.
+        </p>
+        <div class="export-grid">
+          <div class="export-card" onclick="exportConfig()">
+            <div class="export-icon">⬇️</div>
+            <h4>Télécharger config.json</h4>
+            <p>Export de toute la configuration actuelle</p>
+          </div>
+          <div class="export-card" onclick="document.getElementById('import-file').click()">
+            <div class="export-icon">⬆️</div>
+            <h4>Importer config.json</h4>
+            <p>Charger une configuration existante</p>
+          </div>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importConfig(event)">
+      </div>
+      <div class="admin-card">
+        <h3>🌐 Déploiement Netlify</h3>
+        <div style="display:flex;flex-direction:column;gap:.8rem;font-size:.82rem;color:rgba(255,255,255,.6);">
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--or);font-weight:700;min-width:20px;">1.</span>Clique sur "Télécharger config.json" ci-dessus</div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--or);font-weight:700;min-width:20px;">2.</span>Va sur <a href="https://app.netlify.com" target="_blank" style="color:var(--or);">app.netlify.com</a> → ton projet</div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--or);font-weight:700;min-width:20px;">3.</span>Dans "Production deploys" → glisse le nouveau config.json</div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--or);font-weight:700;min-width:20px;">4.</span>Le site se met à jour automatiquement en 30 secondes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Modifier</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-confirm" onclick="confirmModal()">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let CFG = null;
+let modalType = null;
+let modalIndex = null;
+
+const PANEL_TITLES = {
+  dashboard:'Tableau de bord', general:'Paramètres généraux',
+  edition:'Édition actuelle', sections:'Sections actives',
+  packages:'Packages sponsoring', candidats:'Candidats',
+  faq:'FAQ', objectifs:'Objectifs', budget:'Budget', export:'Export / Import'
+};
+
+const SECTION_LABELS = {
+  hero:'Section hero (accueil)', countdown:'Compte à rebours',
+  pourquoi_sponsoriser:'Pourquoi sponsoriser', packages_preview:'Aperçu packages',
+  concept:'Page concept', objectifs:'Objectifs stratégiques',
+  timeline:'Timeline déroulement', budget:'Page budget',
+  candidats:'Page candidats', faq:'FAQ', contact:'Page contact',
+  editions_futures:'Éditions futures'
+};
+
+// ── INIT ──
+fetch('config.json')
+  .then(r => r.json())
+  .then(cfg => { CFG = cfg; initAll(); })
+  .catch(() => {
+    CFG = getDefaultConfig();
+    initAll();
+  });
+
+function initAll() {
+  buildDashboard();
+  fillGeneral();
+  fillEdition();
+  fillSections();
+  fillPackages();
+  fillCandidats();
+  fillFaq();
+  fillObjectifs();
+  fillBudget();
+}
+
+// ── NAVIGATION ──
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'"))
+      n.classList.add('active');
+  });
+  document.getElementById('panel-title').textContent = PANEL_TITLES[id] || id;
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ── DASHBOARD ──
+function buildDashboard() {
+  const stats = [
+    { val: CFG.candidats.length,               lbl:'Candidats' },
+    { val: CFG.packages.length,                lbl:'Packages' },
+    { val: CFG.faq.length,                     lbl:'Questions FAQ' },
+    { val: CFG.edition_actuelle.duree_jours,   lbl:'Jours de live' },
+  ];
+  const el = document.getElementById('dash-stats');
+  el.innerHTML = stats.map(s => `
+    <div class="stat-card">
+      <div class="stat-val">${s.val}</div>
+      <div class="stat-lbl">${s.lbl}</div>
+    </div>`).join('');
+}
+
+// ── GÉNÉRAL ──
+function fillGeneral() {
+  const s = CFG.site;
+  document.getElementById('g-nom').value     = s.nom;
+  document.getElementById('g-slogan').value  = s.slogan;
+  document.getElementById('g-desc').value    = s.description;
+  document.getElementById('g-logo').value    = s.logo_emoji;
+  document.getElementById('g-couleur').value = s.couleur_principale;
+  document.getElementById('g-email').value   = s.email_contact;
+  document.getElementById('g-tel').value     = s.telephone;
+  document.getElementById('g-tiktok').value  = s.reseaux.tiktok || '';
+  document.getElementById('g-youtube').value = s.reseaux.youtube || '';
+  document.getElementById('g-facebook').value= s.reseaux.facebook || '';
+}
+
+// ── ÉDITION ──
+function fillEdition() {
+  const e = CFG.edition_actuelle;
+  document.getElementById('e-nom').value        = e.nom;
+  document.getElementById('e-pays').value       = e.pays;
+  document.getElementById('e-ville').value      = e.ville;
+  document.getElementById('e-debut').value      = e.date_debut;
+  document.getElementById('e-fin').value        = e.date_fin;
+  document.getElementById('e-duree').value      = e.duree_jours;
+  document.getElementById('e-statut').value     = e.statut;
+  document.getElementById('e-desc').value       = e.description;
+  document.getElementById('e-img-hero').value   = e.image_hero || '';
+  document.getElementById('e-img-concept').value= e.image_concept || '';
+  renderEditionsFutures();
+}
+
+function renderEditionsFutures() {
+  const el = document.getElementById('editions-list');
+  el.innerHTML = '';
+  CFG.editions_futures.forEach((pays, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${pays}</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-del" onclick="removeEditionFuture(${i})">Supprimer</button>
+        </div>
+      </div>`;
+  });
+}
+
+function addEditionFuture() {
+  const pays = prompt('Nom du pays :');
+  if (pays && pays.trim()) {
+    CFG.editions_futures.push(pays.trim());
+    renderEditionsFutures();
+    markUnsaved();
+  }
+}
+
+function removeEditionFuture(i) {
+  CFG.editions_futures.splice(i, 1);
+  renderEditionsFutures();
+  markUnsaved();
+}
+
+// ── SECTIONS ──
+function fillSections() {
+  const el = document.getElementById('sections-list');
+  el.innerHTML = '';
+  Object.entries(CFG.sections_actives).forEach(([key, val]) => {
+    el.innerHTML += `
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">${SECTION_LABELS[key] || key}</div>
+          <div class="toggle-desc">Clé : <code>${key}</code></div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="sec-${key}" ${val?'checked':''} onchange="CFG.sections_actives['${key}']=this.checked;markUnsaved();">
+          <div class="toggle-track"></div>
+        </label>
+      </div>`;
+  });
+}
+
+// ── PACKAGES ──
+function fillPackages() {
+  const el = document.getElementById('packages-list');
+  el.innerHTML = '';
+  CFG.packages.forEach((p, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${p.emoji} ${p.nom} — ${p.prix_affiche} FCFA</div>
+          <div class="list-item-sub">${p.sous_titre} · ${p.avantages.filter(a=>a.inclus).length} avantages inclus</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-edit" onclick="openModal('package', ${i})">Modifier</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ── CANDIDATS ──
+function fillCandidats() {
+  const el = document.getElementById('candidats-list');
+  el.innerHTML = '';
+  CFG.candidats.forEach((c, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${c.nom}</div>
+          <div class="list-item-sub">${c.role} · ${c.reseaux.join(', ')}</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-edit" onclick="openModal('candidat', ${i})">Modifier</button>
+          <button class="btn-del"  onclick="deleteItem('candidats', ${i})">Supprimer</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ── FAQ ──
+function fillFaq() {
+  const el = document.getElementById('faq-list');
+  el.innerHTML = '';
+  CFG.faq.forEach((f, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${f.question}</div>
+          <div class="list-item-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px;">${f.reponse}</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-edit" onclick="openModal('faq', ${i})">Modifier</button>
+          <button class="btn-del"  onclick="deleteItem('faq', ${i})">Supprimer</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ── OBJECTIFS ──
+function fillObjectifs() {
+  const el = document.getElementById('objectifs-list');
+  el.innerHTML = '';
+  CFG.objectifs.forEach((o, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${o.icone} ${o.titre}</div>
+          <div class="list-item-sub">${o.description.substring(0,80)}…</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-edit" onclick="openModal('objectif', ${i})">Modifier</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ── BUDGET ──
+function fillBudget() {
+  document.getElementById('b-total').value   = CFG.budget.total_fcfa;
+  document.getElementById('b-periode').value = CFG.budget.periode;
+  const el = document.getElementById('budget-list');
+  el.innerHTML = '';
+  CFG.budget.postes.forEach((p, i) => {
+    el.innerHTML += `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${p.poste}</div>
+          <div class="list-item-sub">${p.categorie} · ${p.montant.toLocaleString('fr-FR')} FCFA</div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-edit" onclick="openModal('budget', ${i})">Modifier</button>
+          <button class="btn-del"  onclick="deleteItem('budget_poste', ${i})">Supprimer</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ── MODAL ──
+function openModal(type, index) {
+  modalType  = type;
+  modalIndex = index;
+  const modal = document.getElementById('modal');
+  const title = document.getElementById('modal-title');
+  const body  = document.getElementById('modal-body');
+
+  if (type === 'candidat') {
+    const c = index !== null ? CFG.candidats[index] : { id: CFG.candidats.length+1, nom:'', role:'', description:'', image:'', reseaux:[] };
+    title.textContent = index !== null ? 'Modifier le candidat' : 'Nouveau candidat';
+    body.innerHTML = `
+      <div class="field"><label>Nom</label><input id="m-nom" value="${c.nom}"></div>
+      <div class="field"><label>Rôle</label><input id="m-role" value="${c.role}"></div>
+      <div class="field"><label>Description</label><textarea id="m-desc">${c.description}</textarea></div>
+      <div class="field"><label>Image (URL ou chemin)</label><input id="m-img" value="${c.image||''}"></div>
+      <div class="field"><label>Réseaux (séparés par virgule)</label><input id="m-reseaux" value="${c.reseaux.join(', ')}"></div>`;
+  }
+  else if (type === 'faq') {
+    const f = index !== null ? CFG.faq[index] : { question:'', reponse:'' };
+    title.textContent = index !== null ? 'Modifier la question' : 'Nouvelle question';
+    body.innerHTML = `
+      <div class="field"><label>Question</label><input id="m-question" value="${escHtml(f.question)}"></div>
+      <div class="field"><label>Réponse</label><textarea id="m-reponse">${escHtml(f.reponse)}</textarea></div>`;
+  }
+  else if (type === 'objectif') {
+    const o = CFG.objectifs[index];
+    title.textContent = 'Modifier l\'objectif';
+    body.innerHTML = `
+      <div class="field-row">
+        <div class="field"><label>Numéro</label><input id="m-numero" value="${o.numero}"></div>
+        <div class="field"><label>Icône (emoji)</label><input id="m-icone" value="${o.icone}"></div>
+      </div>
+      <div class="field"><label>Titre</label><input id="m-titre" value="${escHtml(o.titre)}"></div>
+      <div class="field"><label>Description</label><textarea id="m-odesc">${escHtml(o.description)}</textarea></div>`;
+  }
+  else if (type === 'package') {
+    const p = CFG.packages[index];
+    title.textContent = `Modifier le package ${p.nom}`;
+    body.innerHTML = `
+      <div class="field-row">
+        <div class="field"><label>Emoji</label><input id="m-emoji" value="${p.emoji}"></div>
+        <div class="field"><label>Nom</label><input id="m-pnom" value="${p.nom}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Prix (FCFA)</label><input type="number" id="m-prix" value="${p.prix_fcfa}"></div>
+        <div class="field"><label>Prix affiché</label><input id="m-prix-aff" value="${p.prix_affiche}"></div>
+      </div>
+      <div class="field"><label>Sous-titre</label><input id="m-psous" value="${escHtml(p.sous_titre)}"></div>`;
+  }
+  else if (type === 'budget') {
+    const p = index !== null ? CFG.budget.postes[index] : { categorie:'', poste:'', description:'', montant:0 };
+    title.textContent = index !== null ? 'Modifier le poste' : 'Nouveau poste';
+    const cats = ['Logistique','Transport','Nourriture','Production','Récompenses','Déplacement','Opérationnel'];
+    body.innerHTML = `
+      <div class="field"><label>Catégorie</label>
+        <select id="m-bcat">${cats.map(c=>`<option ${c===p.categorie?'selected':''}>${c}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Poste</label><input id="m-bposte" value="${escHtml(p.poste)}"></div>
+      <div class="field"><label>Description</label><input id="m-bdesc" value="${escHtml(p.description)}"></div>
+      <div class="field"><label>Montant (FCFA)</label><input type="number" id="m-bmontant" value="${p.montant}"></div>`;
+  }
+
+  modal.classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  modalType = null; modalIndex = null;
+}
+
+function confirmModal() {
+  if (modalType === 'candidat') {
+    const item = {
+      id:          modalIndex !== null ? CFG.candidats[modalIndex].id : CFG.candidats.length + 1,
+      nom:         document.getElementById('m-nom').value,
+      role:        document.getElementById('m-role').value,
+      description: document.getElementById('m-desc').value,
+      image:       document.getElementById('m-img').value,
+      reseaux:     document.getElementById('m-reseaux').value.split(',').map(s=>s.trim()).filter(Boolean),
+    };
+    if (modalIndex !== null) CFG.candidats[modalIndex] = item;
+    else CFG.candidats.push(item);
+    fillCandidats();
+  }
+  else if (modalType === 'faq') {
+    const item = {
+      question: document.getElementById('m-question').value,
+      reponse:  document.getElementById('m-reponse').value,
+    };
+    if (modalIndex !== null) CFG.faq[modalIndex] = item;
+    else CFG.faq.push(item);
+    fillFaq();
+  }
+  else if (modalType === 'objectif') {
+    CFG.objectifs[modalIndex] = {
+      numero:      document.getElementById('m-numero').value,
+      icone:       document.getElementById('m-icone').value,
+      titre:       document.getElementById('m-titre').value,
+      description: document.getElementById('m-odesc').value,
+    };
+    fillObjectifs();
+  }
+  else if (modalType === 'package') {
+    CFG.packages[modalIndex].emoji       = document.getElementById('m-emoji').value;
+    CFG.packages[modalIndex].nom         = document.getElementById('m-pnom').value;
+    CFG.packages[modalIndex].prix_fcfa   = parseInt(document.getElementById('m-prix').value);
+    CFG.packages[modalIndex].prix_affiche= document.getElementById('m-prix-aff').value;
+    CFG.packages[modalIndex].sous_titre  = document.getElementById('m-psous').value;
+    fillPackages();
+  }
+  else if (modalType === 'budget') {
+    const item = {
+      categorie:   document.getElementById('m-bcat').value,
+      poste:       document.getElementById('m-bposte').value,
+      description: document.getElementById('m-bdesc').value,
+      montant:     parseInt(document.getElementById('m-bmontant').value),
+    };
+    if (modalIndex !== null) CFG.budget.postes[modalIndex] = item;
+    else CFG.budget.postes.push(item);
+    fillBudget();
+  }
+
+  markUnsaved();
+  closeModal();
+}
+
+function deleteItem(type, i) {
+  if (!confirm('Supprimer cet élément ?')) return;
+  if (type === 'candidats')     CFG.candidats.splice(i,1), fillCandidats();
+  if (type === 'faq')           CFG.faq.splice(i,1), fillFaq();
+  if (type === 'budget_poste')  CFG.budget.postes.splice(i,1), fillBudget();
+  markUnsaved();
+}
+
+// ── SAUVEGARDE ──
+function collectFormData() {
+  // Général
+  CFG.site.nom                = document.getElementById('g-nom').value;
+  CFG.site.slogan             = document.getElementById('g-slogan').value;
+  CFG.site.description        = document.getElementById('g-desc').value;
+  CFG.site.logo_emoji         = document.getElementById('g-logo').value;
+  CFG.site.couleur_principale = document.getElementById('g-couleur').value;
+  CFG.site.email_contact      = document.getElementById('g-email').value;
+  CFG.site.telephone          = document.getElementById('g-tel').value;
+  CFG.site.reseaux.tiktok     = document.getElementById('g-tiktok').value;
+  CFG.site.reseaux.youtube    = document.getElementById('g-youtube').value;
+  CFG.site.reseaux.facebook   = document.getElementById('g-facebook').value;
+
+  // Édition
+  CFG.edition_actuelle.nom           = document.getElementById('e-nom').value;
+  CFG.edition_actuelle.pays          = document.getElementById('e-pays').value;
+  CFG.edition_actuelle.ville         = document.getElementById('e-ville').value;
+  CFG.edition_actuelle.date_debut    = document.getElementById('e-debut').value;
+  CFG.edition_actuelle.date_fin      = document.getElementById('e-fin').value;
+  CFG.edition_actuelle.duree_jours   = parseInt(document.getElementById('e-duree').value);
+  CFG.edition_actuelle.statut        = document.getElementById('e-statut').value;
+  CFG.edition_actuelle.description   = document.getElementById('e-desc').value;
+  CFG.edition_actuelle.image_hero    = document.getElementById('e-img-hero').value;
+  CFG.edition_actuelle.image_concept = document.getElementById('e-img-concept').value;
+
+  // Budget
+  CFG.budget.total_fcfa = parseInt(document.getElementById('b-total').value);
+  CFG.budget.periode    = document.getElementById('b-periode').value;
+}
+
+function saveConfig() {
+  collectFormData();
+  const btn = document.getElementById('btn-save');
+  btn.disabled = true;
+  btn.textContent = '⏳ Sauvegarde…';
+
+  // Sauvegarde dans localStorage
+  try {
+    localStorage.setItem('africa_fox_config', JSON.stringify(CFG));
+    showAlert('ok');
+    document.getElementById('save-status').textContent = '✓ Sauvegardé · ' + new Date().toLocaleTimeString('fr-FR');
+    document.getElementById('save-status').className = 'save-status ok';
+  } catch(e) {
+    showAlert('err');
+  }
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.textContent = '💾 Sauvegarder';
+  }, 800);
+}
+
+function markUnsaved() {
+  document.getElementById('save-status').textContent = '● Non sauvegardé';
+  document.getElementById('save-status').className = 'save-status err';
+}
+
+// ── EXPORT / IMPORT ──
+function exportConfig() {
+  collectFormData();
+  const blob = new Blob([JSON.stringify(CFG, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'config.json';
+  a.click();
+}
+
+function importConfig(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      CFG = JSON.parse(ev.target.result);
+      initAll();
+      showAlert('ok');
+      markUnsaved();
+    } catch {
+      showAlert('err');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ── UTILITAIRES ──
+function showAlert(type) {
+  const ok  = document.getElementById('alert-ok');
+  const err = document.getElementById('alert-err');
+  ok.classList.remove('show'); err.classList.remove('show');
+  if (type === 'ok') ok.classList.add('show');
+  else err.classList.add('show');
+  setTimeout(() => { ok.classList.remove('show'); err.classList.remove('show'); }, 3000);
+}
+
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getDefaultConfig() {
+  return { site:{nom:'Africa Fox Experience',slogan:'Et si l\'influence était au service du fan ?',description:'',logo_emoji:'🦊',couleur_principale:'#F47B20',email_contact:'',telephone:'',reseaux:{tiktok:'',youtube:'',facebook:''}},edition_actuelle:{nom:'',pays:'',ville:'',date_debut:'',date_fin:'',duree_jours:16,statut:'a_venir',description:'',image_hero:'',image_concept:''},navigation:{liens:[],bouton_cta:{label:'Devenir Sponsor',url:'contact.html'}},stats_hero:[],objectifs:[],packages:[],budget:{total_fcfa:0,periode:'',ville:'',postes:[]},candidats:[],faq:[],pourquoi_sponsoriser:[],editions_futures:[],sections_actives:{} };
+}
+
+// Charger depuis localStorage si dispo
+const saved = localStorage.getItem('africa_fox_config');
+if (saved && !CFG) {
+  try { CFG = JSON.parse(saved); initAll(); } catch(e) {}
+}
+</script>
+</body>
+</html>
